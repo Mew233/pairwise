@@ -10,6 +10,7 @@ This repository contains the model, the seven benchmarked baselines, and the cod
 that reproduces figure and table in the manuscript.
 
 - Code: <https://github.com/Mew233/pairwise>
+- Documentation: <https://mew233.github.io/pairwise/>
 - All Data and model weights and code: [Figshare] https://doi.org/10.6084/m9.figshare.33950731
 - Interactive predictions: [synergy explorer](https://mew233.shinyapps.io/synergyy_shinyr/) · [BTKi explorer](https://mew233.shinyapps.io/PAIRWISE_Explorer/)
 
