@@ -1,9 +1,7 @@
-"""Single source of truth for the random seed.
+"""Single source of truth for reproducible random seeding.
 
-``--seed`` used to be accepted on the command line but ignored, because every
-split and weight initialisation hard-coded 42. Everything now routes through
-``get_seed(args)`` so a run is reproducible from its recorded seed alone.
-
+All data splits and weight initialisations route through ``get_seed(args)``
+and ``seed_everything(seed)`` so every run is reproducible from its seed alone.
 """
 import os
 import random

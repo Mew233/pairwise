@@ -22,8 +22,8 @@ from .seeding import seed_everything, DEFAULT_SEED
 def loadpairwise(checkpoint_path, map_location="cpu", model_name="pairwise"):
     """Load a trained PAIRWISE model from a checkpoint.
 
-    Mirrors ``compass.loadcompass``.  Returns a ``Pairwise`` model with weights
-    loaded, ready for ``.predict()`` and ``.extract()`` calls.
+    Returns a ``Pairwise`` model with weights loaded, ready for
+    ``.predict()`` and ``.extract()`` calls.
 
     Parameters
     ----------
@@ -52,7 +52,7 @@ def loadpairwise(checkpoint_path, map_location="cpu", model_name="pairwise"):
     if not os.path.exists(checkpoint_path):
         raise FileNotFoundError(
             f"Checkpoint not found: {checkpoint_path}. "
-            f"Download from Zenodo or run training first."
+            f"Download from Figshare (https://doi.org/10.6084/m9.figshare.33950731) or run training first."
         )
 
     state_dict = torch.load(checkpoint_path, map_location=map_location)
@@ -65,9 +65,8 @@ def loadpairwise(checkpoint_path, map_location="cpu", model_name="pairwise"):
 class Trainer:
     """High-level training wrapper for PAIRWISE.
 
-    Mirrors the COMPASS ``PreTrainer`` pattern: configure hyperparameters at
-    construction time, then call ``.train()`` to run the full 5-fold
-    cross-validation training loop.
+    Configure hyperparameters at construction time, then call ``.train()`` to
+    run the full 5-fold cross-validation training loop.
 
     Parameters
     ----------
@@ -87,14 +86,11 @@ class Trainer:
         Random seed controlling all stochasticity (default 42).
     device : str or torch.device
         Compute device.  Defaults to CUDA if available, else CPU.
-    work_dir : str
-        Working directory holding ``data/``, ``results/``, ``weights/``.
 
     Example
     -------
     >>> trainer = Trainer(lr=1e-4, epochs=50)
-    >>> model, checkpoint = trainer.train()
-    >>> val_results = trainer.evaluate(model, checkpoint)
+    >>> model, checkpoint, val_results = trainer.train()
     """
 
     def __init__(

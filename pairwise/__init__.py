@@ -1,8 +1,7 @@
 """PAIRWISE: prediction of effective personalized drug combinations in cancer.
 
 This package provides the PAIRWISE synergy-prediction model, seven benchmarked
-baselines, and the feature pipelines that feed them.  The public API mirrors
-the COMPASS (Shen et al., Nature Medicine) pattern:
+baselines, and the feature pipelines that feed them:
 
     from pairwise import loadpairwise, Trainer
 

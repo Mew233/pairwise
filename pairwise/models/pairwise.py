@@ -154,7 +154,7 @@ class Pairwise(nn.Module):
 Paiwise = Pairwise
 
 
-# ---- High-level convenience methods (added for COMPASS-style API) ----
+# ---- High-level convenience methods ----
 
 import pandas as pd
 from torch.utils.data import DataLoader as TorchDataLoader
@@ -184,8 +184,7 @@ def _predict_from_tensors(model, dts_list, fps_list, cell_list, device="cpu", ba
 def predict(self, meta_df, features, device="cpu", batch_size=256):
     """Predict synergy probabilities for a set of drug–drug–cell triples.
 
-    Mirrors ``compass.loadcompass().predict(df_tpm)``.  Accepts the feature
-    format produced by ``load_features`` in the example notebook:
+    Accepts the feature format produced by ``load_features`` in the example notebook:
 
         meta, T = load_features('predict.npz', 'predict_meta.csv')
         model = loadpairwise('best_model_pairwise.pth')
@@ -239,8 +238,7 @@ def predict(self, meta_df, features, device="cpu", batch_size=256):
 def extract(self, meta_df, features, device="cpu", batch_size=256):
     """Extract intermediate representations from a trained PAIRWISE model.
 
-    Mirrors ``compass.loadcompass().extract(df_tpm)``.  Returns four
-    feature matrices:
+    Returns four feature matrices:
 
     - ``df_cell``: transcriptome autoencoder embeddings
     - ``df_fp``: chemical token representations

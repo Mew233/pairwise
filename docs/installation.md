@@ -29,7 +29,7 @@ python -c "import pairwise; print(pairwise.__version__)"
 
 ## Data and Pretrained Weights
 
-Download the curated `data/`, pretrained `weights/`, and reference `results/` from Figshare ([10.6084/m9.figshare.33950731](https://doi.org/10.6084/m9.figshare.33950731)) and place them in the repository root (or configure `PAIRWISE_DATA_DIR`, `PAIRWISE_WEIGHTS_DIR`, `PAIRWISE_RESULTS_DIR`):
+Download the curated `data/`, pretrained `weights/`, and reference `results/` from Figshare ([10.6084/m9.figshare.33950731](https://doi.org/10.6084/m9.figshare.33950731)) and place them in the repository root (or configure `PAIRWISE_HOME`, `PAIRWISE_DATA_ROOT`, `PAIRWISE_WEIGHTS_DIR`, `PAIRWISE_RESULTS_DIR`):
 
 ```
 data/
