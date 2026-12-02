@@ -336,7 +336,7 @@
 <span class="n">Paiwise</span> <span class="o">=</span> <span class="n">Pairwise</span>
 
 
-<span class="c1"># ---- High-level convenience methods (added for COMPASS-style API) ----</span>
+<span class="c1"># ---- High-level convenience methods ----</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span> <span class="k">as</span> <span class="n">TorchDataLoader</span>
@@ -366,8 +366,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta_df</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">256</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Predict synergy probabilities for a set of drug–drug–cell triples.</span>
 
-<span class="sd">    Mirrors ``compass.loadcompass().predict(df_tpm)``.  Accepts the feature</span>
-<span class="sd">    format produced by ``load_features`` in the example notebook:</span>
+<span class="sd">    Accepts the feature format produced by ``load_features`` in the example notebook:</span>
 
 <span class="sd">        meta, T = load_features('predict.npz', 'predict_meta.csv')</span>
 <span class="sd">        model = loadpairwise('best_model_pairwise.pth')</span>
@@ -421,8 +420,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">extract</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta_df</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">256</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Extract intermediate representations from a trained PAIRWISE model.</span>
 
-<span class="sd">    Mirrors ``compass.loadcompass().extract(df_tpm)``.  Returns four</span>
-<span class="sd">    feature matrices:</span>
+<span class="sd">    Returns four feature matrices:</span>
 
 <span class="sd">    - ``df_cell``: transcriptome autoencoder embeddings</span>
 <span class="sd">    - ``df_fp``: chemical token representations</span>

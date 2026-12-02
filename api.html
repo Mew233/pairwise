@@ -174,8 +174,8 @@ model.extract(features)</p>
 <dt class="sig sig-object py" id="pairwise.api.loadpairwise">
 <span class="sig-prename descclassname"><span class="pre">pairwise.api.</span></span><span class="sig-name descname"><span class="pre">loadpairwise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">checkpoint_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pairwise'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/api.html#loadpairwise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.api.loadpairwise" title="Link to this definition"></a></dt>
 <dd><p>Load a trained PAIRWISE model from a checkpoint.</p>
-<p>Mirrors <code class="docutils literal notranslate"><span class="pre">compass.loadcompass</span></code>.  Returns a <code class="docutils literal notranslate"><span class="pre">Pairwise</span></code> model with weights
-loaded, ready for <code class="docutils literal notranslate"><span class="pre">.predict()</span></code> and <code class="docutils literal notranslate"><span class="pre">.extract()</span></code> calls.</p>
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">Pairwise</span></code> model with weights loaded, ready for
+<code class="docutils literal notranslate"><span class="pre">.predict()</span></code> and <code class="docutils literal notranslate"><span class="pre">.extract()</span></code> calls.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -198,9 +198,8 @@ path under <code class="docutils literal notranslate"><span class="pre">PAIRWISE
 <dt class="sig sig-object py" id="pairwise.api.Trainer">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pairwise.api.</span></span><span class="sig-name descname"><span class="pre">Trainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pairwise'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">synergy_df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p13'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv_folds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/api.html#Trainer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.api.Trainer" title="Link to this definition"></a></dt>
 <dd><p>High-level training wrapper for PAIRWISE.</p>
-<p>Mirrors the COMPASS <code class="docutils literal notranslate"><span class="pre">PreTrainer</span></code> pattern: configure hyperparameters at
-construction time, then call <code class="docutils literal notranslate"><span class="pre">.train()</span></code> to run the full 5-fold
-cross-validation training loop.</p>
+<p>Configure hyperparameters at construction time, then call <code class="docutils literal notranslate"><span class="pre">.train()</span></code> to
+run the full 5-fold cross-validation training loop.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -212,14 +211,12 @@ cross-validation training loop.</p>
 <li><p><strong>cv_folds</strong> (<em>int</em>) – Number of cross-validation folds (default 5).</p></li>
 <li><p><strong>seed</strong> (<em>int</em>) – Random seed controlling all stochasticity (default 42).</p></li>
 <li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em>) – Compute device.  Defaults to CUDA if available, else CPU.</p></li>
-<li><p><strong>work_dir</strong> (<em>str</em>) – Working directory holding <code class="docutils literal notranslate"><span class="pre">data/</span></code>, <code class="docutils literal notranslate"><span class="pre">results/</span></code>, <code class="docutils literal notranslate"><span class="pre">weights/</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span><span class="n">lr</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="p">,</span> <span class="n">checkpoint</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">val_results</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">checkpoint</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="p">,</span> <span class="n">checkpoint</span><span class="p">,</span> <span class="n">val_results</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -292,8 +289,7 @@ cross-validation training loop.</p>
 <dt class="sig sig-object py" id="pairwise.models.pairwise.Pairwise.extract">
 <span class="sig-name descname"><span class="pre">extract</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meta_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pairwise.models.pairwise.Pairwise.extract" title="Link to this definition"></a></dt>
 <dd><p>Extract intermediate representations from a trained PAIRWISE model.</p>
-<p>Mirrors <code class="docutils literal notranslate"><span class="pre">compass.loadcompass().extract(df_tpm)</span></code>.  Returns four
-feature matrices:</p>
+<p>Returns four feature matrices:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">df_cell</span></code>: transcriptome autoencoder embeddings</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">df_fp</span></code>: chemical token representations</p></li>
@@ -308,8 +304,7 @@ for survival prediction or a logistic regression for response.</p>
 <dt class="sig sig-object py" id="pairwise.models.pairwise.Pairwise.predict">
 <span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meta_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pairwise.models.pairwise.Pairwise.predict" title="Link to this definition"></a></dt>
 <dd><p>Predict synergy probabilities for a set of drug–drug–cell triples.</p>
-<p>Mirrors <code class="docutils literal notranslate"><span class="pre">compass.loadcompass().predict(df_tpm)</span></code>.  Accepts the feature
-format produced by <code class="docutils literal notranslate"><span class="pre">load_features</span></code> in the example notebook:</p>
+<p>Accepts the feature format produced by <code class="docutils literal notranslate"><span class="pre">load_features</span></code> in the example notebook:</p>
 <blockquote>
 <div><p>meta, T = load_features(‘predict.npz’, ‘predict_meta.csv’)
 model = loadpairwise(‘best_model_pairwise.pth’)
@@ -409,10 +404,9 @@ PAIRWISE_CONFIG_DIR   model configs    (default the configs/ shipped here)</p>
 <dd><p>Human-readable dump of the resolved roots, for run logs.</p>
 </dd></dl>
 
-<p id="module-pairwise.seeding">Single source of truth for the random seed.</p>
-<p><code class="docutils literal notranslate"><span class="pre">--seed</span></code> used to be accepted on the command line but ignored, because every
-split and weight initialisation hard-coded 42. Everything now routes through
-<code class="docutils literal notranslate"><span class="pre">get_seed(args)</span></code> so a run is reproducible from its recorded seed alone.</p>
+<p id="module-pairwise.seeding">Single source of truth for reproducible random seeding.</p>
+<p>All data splits and weight initialisations route through <code class="docutils literal notranslate"><span class="pre">get_seed(args)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">seed_everything(seed)</span></code> so every run is reproducible from its seed alone.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pairwise.seeding.get_seed">
 <span class="sig-prename descclassname"><span class="pre">pairwise.seeding.</span></span><span class="sig-name descname"><span class="pre">get_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/seeding.html#get_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.seeding.get_seed" title="Link to this definition"></a></dt>

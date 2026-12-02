@@ -182,8 +182,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">loadpairwise</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">"pairwise"</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Load a trained PAIRWISE model from a checkpoint.</span>
 
-<span class="sd">    Mirrors ``compass.loadcompass``.  Returns a ``Pairwise`` model with weights</span>
-<span class="sd">    loaded, ready for ``.predict()`` and ``.extract()`` calls.</span>
+<span class="sd">    Returns a ``Pairwise`` model with weights loaded, ready for</span>
+<span class="sd">    ``.predict()`` and ``.extract()`` calls.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -212,7 +212,7 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"Checkpoint not found: </span><span class="si">{</span><span class="n">checkpoint_path</span><span class="si">}</span><span class="s2">. "</span>
-            <span class="sa">f</span><span class="s2">"Download from Zenodo or run training first."</span>
+            <span class="sa">f</span><span class="s2">"Download from Figshare (https://doi.org/10.6084/m9.figshare.33950731) or run training first."</span>
         <span class="p">)</span>
 
     <span class="n">state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="n">map_location</span><span class="p">)</span>
@@ -228,9 +228,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Trainer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""High-level training wrapper for PAIRWISE.</span>
 
-<span class="sd">    Mirrors the COMPASS ``PreTrainer`` pattern: configure hyperparameters at</span>
-<span class="sd">    construction time, then call ``.train()`` to run the full 5-fold</span>
-<span class="sd">    cross-validation training loop.</span>
+<span class="sd">    Configure hyperparameters at construction time, then call ``.train()`` to</span>
+<span class="sd">    run the full 5-fold cross-validation training loop.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -250,14 +249,11 @@
 <span class="sd">        Random seed controlling all stochasticity (default 42).</span>
 <span class="sd">    device : str or torch.device</span>
 <span class="sd">        Compute device.  Defaults to CUDA if available, else CPU.</span>
-<span class="sd">    work_dir : str</span>
-<span class="sd">        Working directory holding ``data/``, ``results/``, ``weights/``.</span>
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
 <span class="sd">    &gt;&gt;&gt; trainer = Trainer(lr=1e-4, epochs=50)</span>
-<span class="sd">    &gt;&gt;&gt; model, checkpoint = trainer.train()</span>
-<span class="sd">    &gt;&gt;&gt; val_results = trainer.evaluate(model, checkpoint)</span>
+<span class="sd">    &gt;&gt;&gt; model, checkpoint, val_results = trainer.train()</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>

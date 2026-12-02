@@ -156,12 +156,10 @@
            <div itemprop="articleBody">
              
   <h1>Source code for pairwise.seeding</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Single source of truth for the random seed.</span>
+<span></span><span class="sd">"""Single source of truth for reproducible random seeding.</span>
 
-<span class="sd">``--seed`` used to be accepted on the command line but ignored, because every</span>
-<span class="sd">split and weight initialisation hard-coded 42. Everything now routes through</span>
-<span class="sd">``get_seed(args)`` so a run is reproducible from its recorded seed alone.</span>
-
+<span class="sd">All data splits and weight initialisations route through ``get_seed(args)``</span>
+<span class="sd">and ``seed_everything(seed)`` so every run is reproducible from its seed alone.</span>
 <span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
