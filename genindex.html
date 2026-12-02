@@ -1,0 +1,406 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; PAIRWISE 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            PAIRWISE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About PAIRWISE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="about.html#multi-modal-architecture">Multi-Modal Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#included-models-baselines">Included Models &amp; Baselines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#citation">Citation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#system-dependencies">System dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#install-pairwise">Install PAIRWISE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#data-and-pretrained-weights">Data and Pretrained Weights</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/quickstart.html">Quickstart: Inference &amp; Training</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/quickstart.html#python-api-load-pretrained-model-and-predict">1. Python API: Load Pretrained Model and Predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/quickstart.html#python-api-train-from-scratch">2. Python API: Train from Scratch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/quickstart.html#command-line-interface">3. Command-Line Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/benchmark_p13.html">p13 Pan-Cancer Benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/benchmark_p13.html#fold-cross-validation">5-Fold Cross-Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/benchmark_p13.html#held-out-test-set-60-927-combinations-17-686-positive">Held-Out Test Set (60,927 Combinations, 17,686 Positive)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/benchmark_p13.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/patient_stratification.html">DLBCL Patient Stratification &amp; Survival</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/patient_stratification.html#run-the-stratification-pipeline">Run the Stratification Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/patient_stratification.html#multivariable-cox-results-n-229">Multivariable Cox Results (<span class="math notranslate nohighlight">\(n = 229\)</span>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/explainability_shap.html">SHAP Explainability &amp; Pathway Attribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/explainability_shap.html#run-shap-attribution">Run SHAP Attribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/explainability_shap.html#modality-attribution-shares-30-combination-analysis">Modality Attribution Shares (30-Combination Analysis)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pairwise.api">High-Level API: <code class="docutils literal notranslate"><span class="pre">pairwise.api</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.api.loadpairwise"><code class="docutils literal notranslate"><span class="pre">loadpairwise()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.api.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pairwise.models.pairwise">Core Model Architecture: <code class="docutils literal notranslate"><span class="pre">pairwise.models.pairwise</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.models.pairwise.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.models.pairwise.AE"><code class="docutils literal notranslate"><span class="pre">AE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.models.pairwise.Pairwise"><code class="docutils literal notranslate"><span class="pre">Pairwise</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pairwise.get_model">Model Factory: <code class="docutils literal notranslate"><span class="pre">pairwise.get_model</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.get_model.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pairwise.pipeline">Training &amp; Evaluation Pipeline: <code class="docutils literal notranslate"><span class="pre">pairwise.pipeline</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.pipeline.prepare_data"><code class="docutils literal notranslate"><span class="pre">prepare_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.pipeline.training"><code class="docutils literal notranslate"><span class="pre">training()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.pipeline.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-pairwise.paths">Paths &amp; Reproducible Seeding: <code class="docutils literal notranslate"><span class="pre">pairwise.paths</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pairwise.seeding</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.paths.data_path"><code class="docutils literal notranslate"><span class="pre">data_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.paths.results_path"><code class="docutils literal notranslate"><span class="pre">results_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.paths.weights_path"><code class="docutils literal notranslate"><span class="pre">weights_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.paths.config_path"><code class="docutils literal notranslate"><span class="pre">config_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.paths.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.seeding.get_seed"><code class="docutils literal notranslate"><span class="pre">get_seed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pairwise.seeding.seed_everything"><code class="docutils literal notranslate"><span class="pre">seed_everything()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">Datasets &amp; Weights</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#gold-standard-p13-synergy-dataset">Gold-Standard <code class="docutils literal notranslate"><span class="pre">p13</span></code> Synergy Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#feature-banks-data">Feature Banks (<code class="docutils literal notranslate"><span class="pre">data/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#pretrained-model-checkpoints-weights">Pretrained Model Checkpoints (<code class="docutils literal notranslate"><span class="pre">weights/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reproducibility</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reproducibility.html">Manuscript Reproducibility</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PAIRWISE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.models.pairwise.AE">AE (class in pairwise.models.pairwise)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.paths.config_path">config_path() (in module pairwise.paths)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.paths.data_path">data_path() (in module pairwise.paths)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.models.pairwise.AE.decode">decode() (pairwise.models.pairwise.AE method)</a>
+</li>
+      <li><a href="api.html#pairwise.paths.describe">describe() (in module pairwise.paths)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.models.pairwise.AE.encode">encode() (pairwise.models.pairwise.AE method)</a>
+</li>
+      <li><a href="api.html#pairwise.models.pairwise.Encoder">Encoder (class in pairwise.models.pairwise)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.pipeline.evaluate">evaluate() (in module pairwise.pipeline)</a>
+
+      <ul>
+        <li><a href="api.html#pairwise.api.Trainer.evaluate">(pairwise.api.Trainer method)</a>
+</li>
+      </ul></li>
+      <li><a href="api.html#pairwise.models.pairwise.Pairwise.extract">extract() (pairwise.models.pairwise.Pairwise method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.models.pairwise.AE.forward">forward() (pairwise.models.pairwise.AE method)</a>
+
+      <ul>
+        <li><a href="api.html#pairwise.models.pairwise.Encoder.forward">(pairwise.models.pairwise.Encoder method)</a>
+</li>
+        <li><a href="api.html#pairwise.models.pairwise.Pairwise.forward">(pairwise.models.pairwise.Pairwise method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.get_model.get_model">get_model() (in module pairwise.get_model)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.seeding.get_seed">get_seed() (in module pairwise.seeding)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.api.loadpairwise">loadpairwise() (in module pairwise.api)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    module
+
+      <ul>
+        <li><a href="api.html#module-pairwise.api">pairwise.api</a>
+</li>
+        <li><a href="api.html#module-pairwise.get_model">pairwise.get_model</a>
+</li>
+        <li><a href="api.html#module-pairwise.models.pairwise">pairwise.models.pairwise</a>
+</li>
+        <li><a href="api.html#module-pairwise.paths">pairwise.paths</a>
+</li>
+        <li><a href="api.html#module-pairwise.pipeline">pairwise.pipeline</a>
+</li>
+        <li><a href="api.html#module-pairwise.seeding">pairwise.seeding</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.models.pairwise.Pairwise">Pairwise (class in pairwise.models.pairwise)</a>
+</li>
+      <li>
+    pairwise.api
+
+      <ul>
+        <li><a href="api.html#module-pairwise.api">module</a>
+</li>
+      </ul></li>
+      <li>
+    pairwise.get_model
+
+      <ul>
+        <li><a href="api.html#module-pairwise.get_model">module</a>
+</li>
+      </ul></li>
+      <li>
+    pairwise.models.pairwise
+
+      <ul>
+        <li><a href="api.html#module-pairwise.models.pairwise">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    pairwise.paths
+
+      <ul>
+        <li><a href="api.html#module-pairwise.paths">module</a>
+</li>
+      </ul></li>
+      <li>
+    pairwise.pipeline
+
+      <ul>
+        <li><a href="api.html#module-pairwise.pipeline">module</a>
+</li>
+      </ul></li>
+      <li>
+    pairwise.seeding
+
+      <ul>
+        <li><a href="api.html#module-pairwise.seeding">module</a>
+</li>
+      </ul></li>
+      <li><a href="api.html#pairwise.models.pairwise.Pairwise.predict">predict() (pairwise.models.pairwise.Pairwise method)</a>
+</li>
+      <li><a href="api.html#pairwise.pipeline.prepare_data">prepare_data() (in module pairwise.pipeline)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.paths.results_path">results_path() (in module pairwise.paths)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.seeding.seed_everything">seed_everything() (in module pairwise.seeding)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.api.Trainer.train">train() (pairwise.api.Trainer method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.api.Trainer">Trainer (class in pairwise.api)</a>
+</li>
+      <li><a href="api.html#pairwise.pipeline.training">training() (in module pairwise.pipeline)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#pairwise.paths.weights_path">weights_path() (in module pairwise.paths)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Chengqi Xu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

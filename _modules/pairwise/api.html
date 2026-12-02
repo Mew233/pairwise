@@ -1,0 +1,473 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pairwise.api &mdash; PAIRWISE 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PAIRWISE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About PAIRWISE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#multi-modal-architecture">Multi-Modal Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#included-models-baselines">Included Models &amp; Baselines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#citation">Citation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#system-dependencies">System dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#install-pairwise">Install PAIRWISE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#data-and-pretrained-weights">Data and Pretrained Weights</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/quickstart.html">Quickstart: Inference &amp; Training</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#python-api-load-pretrained-model-and-predict">1. Python API: Load Pretrained Model and Predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#python-api-train-from-scratch">2. Python API: Train from Scratch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#command-line-interface">3. Command-Line Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/benchmark_p13.html">p13 Pan-Cancer Benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#fold-cross-validation">5-Fold Cross-Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#held-out-test-set-60-927-combinations-17-686-positive">Held-Out Test Set (60,927 Combinations, 17,686 Positive)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/patient_stratification.html">DLBCL Patient Stratification &amp; Survival</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/patient_stratification.html#run-the-stratification-pipeline">Run the Stratification Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/patient_stratification.html#multivariable-cox-results-n-229">Multivariable Cox Results (<span class="math notranslate nohighlight">\(n = 229\)</span>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/explainability_shap.html">SHAP Explainability &amp; Pathway Attribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/explainability_shap.html#run-shap-attribution">Run SHAP Attribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/explainability_shap.html#modality-attribution-shares-30-combination-analysis">Modality Attribution Shares (30-Combination Analysis)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.api">High-Level API: <code class="docutils literal notranslate"><span class="pre">pairwise.api</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.api.loadpairwise"><code class="docutils literal notranslate"><span class="pre">loadpairwise()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.api.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.models.pairwise">Core Model Architecture: <code class="docutils literal notranslate"><span class="pre">pairwise.models.pairwise</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.AE"><code class="docutils literal notranslate"><span class="pre">AE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.Pairwise"><code class="docutils literal notranslate"><span class="pre">Pairwise</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.get_model">Model Factory: <code class="docutils literal notranslate"><span class="pre">pairwise.get_model</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.get_model.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.pipeline">Training &amp; Evaluation Pipeline: <code class="docutils literal notranslate"><span class="pre">pairwise.pipeline</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.prepare_data"><code class="docutils literal notranslate"><span class="pre">prepare_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.training"><code class="docutils literal notranslate"><span class="pre">training()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.paths">Paths &amp; Reproducible Seeding: <code class="docutils literal notranslate"><span class="pre">pairwise.paths</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pairwise.seeding</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.data_path"><code class="docutils literal notranslate"><span class="pre">data_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.results_path"><code class="docutils literal notranslate"><span class="pre">results_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.weights_path"><code class="docutils literal notranslate"><span class="pre">weights_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.config_path"><code class="docutils literal notranslate"><span class="pre">config_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.seeding.get_seed"><code class="docutils literal notranslate"><span class="pre">get_seed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.seeding.seed_everything"><code class="docutils literal notranslate"><span class="pre">seed_everything()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets &amp; Weights</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#gold-standard-p13-synergy-dataset">Gold-Standard <code class="docutils literal notranslate"><span class="pre">p13</span></code> Synergy Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#feature-banks-data">Feature Banks (<code class="docutils literal notranslate"><span class="pre">data/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#pretrained-model-checkpoints-weights">Pretrained Model Checkpoints (<code class="docutils literal notranslate"><span class="pre">weights/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reproducibility</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reproducibility.html">Manuscript Reproducibility</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PAIRWISE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pairwise.api</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pairwise.api</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""High-level API for PAIRWISE</span>
+
+<span class="sd">This module provides ``loadpairwise()`` and a ``Trainer`` class so that the</span>
+<span class="sd">example notebook and downstream scripts can use a clean three-method workflow:</span>
+
+<span class="sd">    model = loadpairwise('checkpoint.pth', map_location='cpu')</span>
+<span class="sd">    pred, df_pred = model.predict(features)</span>
+<span class="sd">    model.extract(features)</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.get_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.seeding</span><span class="w"> </span><span class="kn">import</span> <span class="n">seed_everything</span><span class="p">,</span> <span class="n">DEFAULT_SEED</span>
+
+
+<div class="viewcode-block" id="loadpairwise">
+<a class="viewcode-back" href="../../api.html#pairwise.api.loadpairwise">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">loadpairwise</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">"pairwise"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Load a trained PAIRWISE model from a checkpoint.</span>
+
+<span class="sd">    Mirrors ``compass.loadcompass``.  Returns a ``Pairwise`` model with weights</span>
+<span class="sd">    loaded, ready for ``.predict()`` and ``.extract()`` calls.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    checkpoint_path : str</span>
+<span class="sd">        Path to a ``.pth`` file (PyTorch ``state_dict``).  Can be a relative</span>
+<span class="sd">        path under ``PAIRWISE_WEIGHTS_DIR`` or an absolute path.</span>
+<span class="sd">    map_location : str or torch.device</span>
+<span class="sd">        Device to map the weights to.  Use ``'cpu'`` if no GPU is available.</span>
+<span class="sd">    model_name : str</span>
+<span class="sd">        Model architecture to instantiate (default ``'pairwise'``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Pairwise</span>
+<span class="sd">        Model instance with loaded weights, on the specified device.</span>
+<span class="sd">    """</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
+
+    <span class="c1"># Resolve checkpoint path</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">WEIGHTS_DIR</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">WEIGHTS_DIR</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">candidate</span><span class="p">):</span>
+            <span class="n">checkpoint_path</span> <span class="o">=</span> <span class="n">candidate</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Checkpoint not found: </span><span class="si">{</span><span class="n">checkpoint_path</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="sa">f</span><span class="s2">"Download from Zenodo or run training first."</span>
+        <span class="p">)</span>
+
+    <span class="n">state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="n">map_location</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">state_dict</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">map_location</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">model</span></div>
+
+
+
+<div class="viewcode-block" id="Trainer">
+<a class="viewcode-back" href="../../api.html#pairwise.api.Trainer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Trainer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""High-level training wrapper for PAIRWISE.</span>
+
+<span class="sd">    Mirrors the COMPASS ``PreTrainer`` pattern: configure hyperparameters at</span>
+<span class="sd">    construction time, then call ``.train()`` to run the full 5-fold</span>
+<span class="sd">    cross-validation training loop.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model_name : str</span>
+<span class="sd">        Architecture to train (default ``'pairwise'``).</span>
+<span class="sd">    synergy_df : str</span>
+<span class="sd">        Benchmark dataset (``'p13'`` or ``'Customized'``).</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Learning rate for Adam (default ``1e-4``, matching the manuscript).</span>
+<span class="sd">    batch_size : int</span>
+<span class="sd">        Mini-batch size (default 256).</span>
+<span class="sd">    epochs : int</span>
+<span class="sd">        Maximum number of epochs per fold (default 50).</span>
+<span class="sd">    cv_folds : int</span>
+<span class="sd">        Number of cross-validation folds (default 5).</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed controlling all stochasticity (default 42).</span>
+<span class="sd">    device : str or torch.device</span>
+<span class="sd">        Compute device.  Defaults to CUDA if available, else CPU.</span>
+<span class="sd">    work_dir : str</span>
+<span class="sd">        Working directory holding ``data/``, ``results/``, ``weights/``.</span>
+
+<span class="sd">    Example</span>
+<span class="sd">    -------</span>
+<span class="sd">    &gt;&gt;&gt; trainer = Trainer(lr=1e-4, epochs=50)</span>
+<span class="sd">    &gt;&gt;&gt; model, checkpoint = trainer.train()</span>
+<span class="sd">    &gt;&gt;&gt; val_results = trainer.evaluate(model, checkpoint)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model_name</span><span class="o">=</span><span class="s2">"pairwise"</span><span class="p">,</span>
+        <span class="n">synergy_df</span><span class="o">=</span><span class="s2">"p13"</span><span class="p">,</span>
+        <span class="n">lr</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span>
+        <span class="n">weight_decay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+        <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">cv_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">gpu</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_name</span> <span class="o">=</span> <span class="n">model_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">synergy_df</span> <span class="o">=</span> <span class="n">synergy_df</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lr</span> <span class="o">=</span> <span class="n">lr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weight_decay</span> <span class="o">=</span> <span class="n">weight_decay</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">batch_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">epochs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cv_folds</span> <span class="o">=</span> <span class="n">cv_folds</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gpu</span> <span class="o">=</span> <span class="n">gpu</span>
+
+        <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"cuda:</span><span class="si">{</span><span class="n">gpu</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="n">seed_everything</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_args</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">train_test_mode</span><span class="o">=</span><span class="s2">"train"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Build an argparse.Namespace compatible with the pipeline."""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.utilitis</span><span class="w"> </span><span class="kn">import</span> <span class="n">configuration_from_json</span>
+
+        <span class="n">args</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">model_name</span><span class="p">,</span>
+            <span class="n">synergy_df</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">synergy_df</span><span class="p">,</span>
+            <span class="n">synergy_thres</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">ri_thres</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span>
+            <span class="n">epochs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">,</span>
+            <span class="n">cv_folds</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cv_folds</span><span class="p">,</span>
+            <span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span>
+            <span class="n">lr</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lr</span><span class="p">,</span>
+            <span class="n">weight_decay</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">weight_decay</span><span class="p">,</span>
+            <span class="n">gpu</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">gpu</span><span class="p">,</span>
+            <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+            <span class="n">train_test_mode</span><span class="o">=</span><span class="n">train_test_mode</span><span class="p">,</span>
+            <span class="n">external_validation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">SHAP_analysis</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">custom_split</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">suffix_threshold</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># Fill feature settings from config JSON</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.main</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_model_config</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="n">apply_model_config</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">args</span>
+
+<div class="viewcode-block" id="Trainer.train">
+<a class="viewcode-back" href="../../api.html#pairwise.api.Trainer.train">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run the full training pipeline.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        model : nn.Module</span>
+<span class="sd">            The trained model architecture (weights loaded from best fold).</span>
+<span class="sd">        checkpoint_path : str</span>
+<span class="sd">            Path to the best checkpoint on disk.</span>
+<span class="sd">        val_results : dict</span>
+<span class="sd">            Evaluation metrics on the held-out test set.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_data</span><span class="p">,</span> <span class="n">training</span><span class="p">,</span> <span class="n">evaluate</span>
+
+        <span class="n">args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_args</span><span class="p">(</span><span class="n">train_test_mode</span><span class="o">=</span><span class="s2">"train"</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PAIRWISE Trainer"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  model: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  seed: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  device: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  lr: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lr</span><span class="si">}</span><span class="s2">  batch_size: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="si">}</span><span class="s2">  epochs: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  drug_omics: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">drug_omics</span><span class="si">}</span><span class="s2">  cell_filtered_by: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">cell_filtered_by</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.main</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_config</span>
+        <span class="n">write_config</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+        <span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Y_ic1</span><span class="p">,</span> <span class="n">Y_ic2</span> <span class="o">=</span> <span class="n">prepare_data</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"data loaded"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"LR"</span><span class="p">,</span> <span class="s2">"XGBOOST"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">,</span> <span class="s2">"ERT"</span><span class="p">]:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">training_baselines</span>
+            <span class="n">model</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">train_val_dataset</span> <span class="o">=</span> <span class="n">training_baselines</span><span class="p">(</span>
+                <span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">args</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">model</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">train_val_dataset</span> <span class="o">=</span> <span class="n">training</span><span class="p">(</span>
+                <span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Y_ic1</span><span class="p">,</span> <span class="n">Y_ic2</span><span class="p">,</span> <span class="n">args</span>
+            <span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"training finished"</span><span class="p">)</span>
+
+        <span class="n">val_results</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ROCAUC: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">val_results</span><span class="p">[</span><span class="s1">'AUC'</span><span class="p">],</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">, PRAUC: </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">val_results</span><span class="p">[</span><span class="s1">'AUPR'</span><span class="p">],</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">,</span> <span class="n">val_results</span></div>
+
+
+<div class="viewcode-block" id="Trainer.evaluate">
+<a class="viewcode-back" href="../../api.html#pairwise.api.Trainer.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Evaluate a trained model on the held-out test set."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_data</span><span class="p">,</span> <span class="n">evaluate</span> <span class="k">as</span> <span class="n">_evaluate</span>
+
+        <span class="n">args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_args</span><span class="p">(</span><span class="n">train_test_mode</span><span class="o">=</span><span class="s2">"test"</span><span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.main</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_config</span>
+        <span class="n">write_config</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+        <span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Y_ic1</span><span class="p">,</span> <span class="n">Y_ic2</span> <span class="o">=</span> <span class="n">prepare_data</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">train_val_dataset</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+        <span class="c1"># Re-derive test loader via the pipeline</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"combonet"</span><span class="p">,</span> <span class="s2">"pairwise"</span><span class="p">]:</span>
+            <span class="n">drug_feat</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">drug_omics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.seeding</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_seed</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+            <span class="n">X</span><span class="p">,</span> <span class="n">X2</span><span class="p">,</span> <span class="n">X3</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">fp1</span><span class="p">,</span> <span class="n">fp2</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+                <span class="n">X_drug</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">drug_feat</span><span class="si">}</span><span class="s2">_1"</span><span class="p">],</span> <span class="n">X_drug</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">drug_feat</span><span class="si">}</span><span class="s2">_2"</span><span class="p">],</span>
+                <span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">[</span><span class="s2">"smiles_grover_1"</span><span class="p">],</span> <span class="n">X_drug</span><span class="p">[</span><span class="s2">"smiles_grover_2"</span><span class="p">],</span>
+            <span class="p">):</span>
+                <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+                <span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">)))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+                <span class="n">t2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">fp1</span><span class="p">,</span> <span class="n">fp2</span><span class="p">)))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+                <span class="n">t3</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cell</span><span class="p">))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+                <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+                <span class="n">X2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span>
+                <span class="n">X3</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t3</span><span class="p">)</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESULTS_DIR</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+            <span class="n">synergy</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"processed_synergydf_</span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">synergy_df</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">),</span>
+                <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">dummy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">synergy</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+            <span class="n">test_size</span> <span class="o">=</span> <span class="mf">0.2</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">X2_trainval</span><span class="p">,</span> <span class="n">X2_test</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">X3_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+                <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span> <span class="n">X2</span><span class="p">,</span> <span class="n">X3</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="c1"># Build test loader</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.dataloader</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluator_graph_combonet</span>
+            <span class="c1"># For pairwise, the test set is the second element of the split</span>
+            <span class="c1"># We need the full split to get test indices</span>
+            <span class="n">splits</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+                <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span> <span class="n">X2</span><span class="p">,</span> <span class="n">X3</span><span class="p">,</span>
+                <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">X_test</span> <span class="o">=</span> <span class="n">splits</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">Y_test</span> <span class="o">=</span> <span class="n">splits</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+            <span class="n">dummy_test</span> <span class="o">=</span> <span class="n">splits</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+            <span class="n">X2_test</span> <span class="o">=</span> <span class="n">splits</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+            <span class="n">X3_test</span> <span class="o">=</span> <span class="n">splits</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span>
+
+            <span class="c1"># Build temp_loader_test format</span>
+            <span class="n">temp_loader_test</span> <span class="o">=</span> <span class="p">[</span><span class="n">X_test</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">dummy_test</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">X2_test</span><span class="p">,</span> <span class="n">X3_test</span><span class="p">]</span>
+            <span class="n">val_results_raw</span> <span class="o">=</span> <span class="n">evaluator_graph_combonet</span><span class="p">(</span>
+                <span class="n">model</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">temp_loader_test</span><span class="p">,</span> <span class="n">args</span>
+            <span class="p">)</span>
+            <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span> <span class="o">=</span> <span class="n">val_results_raw</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">val_results_raw</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_auc_score</span><span class="p">,</span> <span class="n">average_precision_score</span>
+            <span class="n">auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_score</span><span class="o">=</span><span class="n">predictions</span><span class="p">)</span>
+            <span class="n">ap</span> <span class="o">=</span> <span class="n">average_precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_score</span><span class="o">=</span><span class="n">predictions</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"AUC"</span><span class="p">:</span> <span class="n">auc</span><span class="p">,</span> <span class="s2">"AUPR"</span><span class="p">:</span> <span class="n">ap</span><span class="p">}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Evaluate not yet implemented for </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2">. "</span>
+                <span class="sa">f</span><span class="s2">"Use python -m pairwise.main --model </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2"> --train_test_mode test"</span>
+            <span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Chengqi Xu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

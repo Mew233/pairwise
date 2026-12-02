@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pairwise.get_model &mdash; PAIRWISE 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PAIRWISE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About PAIRWISE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#multi-modal-architecture">Multi-Modal Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#included-models-baselines">Included Models &amp; Baselines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#citation">Citation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#system-dependencies">System dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#install-pairwise">Install PAIRWISE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#data-and-pretrained-weights">Data and Pretrained Weights</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/quickstart.html">Quickstart: Inference &amp; Training</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#python-api-load-pretrained-model-and-predict">1. Python API: Load Pretrained Model and Predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#python-api-train-from-scratch">2. Python API: Train from Scratch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#command-line-interface">3. Command-Line Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/benchmark_p13.html">p13 Pan-Cancer Benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#fold-cross-validation">5-Fold Cross-Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#held-out-test-set-60-927-combinations-17-686-positive">Held-Out Test Set (60,927 Combinations, 17,686 Positive)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/patient_stratification.html">DLBCL Patient Stratification &amp; Survival</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/patient_stratification.html#run-the-stratification-pipeline">Run the Stratification Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/patient_stratification.html#multivariable-cox-results-n-229">Multivariable Cox Results (<span class="math notranslate nohighlight">\(n = 229\)</span>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/explainability_shap.html">SHAP Explainability &amp; Pathway Attribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/explainability_shap.html#run-shap-attribution">Run SHAP Attribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/explainability_shap.html#modality-attribution-shares-30-combination-analysis">Modality Attribution Shares (30-Combination Analysis)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.api">High-Level API: <code class="docutils literal notranslate"><span class="pre">pairwise.api</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.api.loadpairwise"><code class="docutils literal notranslate"><span class="pre">loadpairwise()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.api.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.models.pairwise">Core Model Architecture: <code class="docutils literal notranslate"><span class="pre">pairwise.models.pairwise</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.AE"><code class="docutils literal notranslate"><span class="pre">AE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.Pairwise"><code class="docutils literal notranslate"><span class="pre">Pairwise</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.get_model">Model Factory: <code class="docutils literal notranslate"><span class="pre">pairwise.get_model</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.get_model.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.pipeline">Training &amp; Evaluation Pipeline: <code class="docutils literal notranslate"><span class="pre">pairwise.pipeline</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.prepare_data"><code class="docutils literal notranslate"><span class="pre">prepare_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.training"><code class="docutils literal notranslate"><span class="pre">training()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.paths">Paths &amp; Reproducible Seeding: <code class="docutils literal notranslate"><span class="pre">pairwise.paths</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pairwise.seeding</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.data_path"><code class="docutils literal notranslate"><span class="pre">data_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.results_path"><code class="docutils literal notranslate"><span class="pre">results_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.weights_path"><code class="docutils literal notranslate"><span class="pre">weights_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.config_path"><code class="docutils literal notranslate"><span class="pre">config_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.seeding.get_seed"><code class="docutils literal notranslate"><span class="pre">get_seed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.seeding.seed_everything"><code class="docutils literal notranslate"><span class="pre">seed_everything()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets &amp; Weights</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#gold-standard-p13-synergy-dataset">Gold-Standard <code class="docutils literal notranslate"><span class="pre">p13</span></code> Synergy Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#feature-banks-data">Feature Banks (<code class="docutils literal notranslate"><span class="pre">data/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#pretrained-model-checkpoints-weights">Pretrained Model Checkpoints (<code class="docutils literal notranslate"><span class="pre">weights/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reproducibility</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reproducibility.html">Manuscript Reproducibility</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PAIRWISE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pairwise.get_model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pairwise.get_model</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Construct a model by name.</span>
+
+<span class="sd">DeepDDS needs ``torchdrug``;</span>
+<span class="sd">TGSynergy / GraphSynergy need geometric extras) do not block loading PAIRWISE.</span>
+<span class="sd">"""</span>
+
+
+<div class="viewcode-block" id="get_model">
+<a class="viewcode-back" href="../../api.html#pairwise.get_model.get_model">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_model</span><span class="p">(</span><span class="n">model_name</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">cell_input_dim</span><span class="o">=</span><span class="mi">4298</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">model_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"LR"</span><span class="p">,</span> <span class="s2">"XGBOOST"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">,</span> <span class="s2">"ERT"</span><span class="p">]:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.baselines</span><span class="w"> </span><span class="kn">import</span> <span class="n">baseline</span>
+        <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">baseline</span><span class="p">(),</span> <span class="n">model_name</span><span class="p">)()</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"deepsynergy_preuer"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.deepsynergy_preuer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Deepsynergy_Preuer</span>
+        <span class="k">return</span> <span class="n">Deepsynergy_Preuer</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"transynergy_liu"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.transynergy_liu</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transynergy_Liu</span>
+        <span class="c1"># d_input = number of drug-target genes (from drug_target matrix)</span>
+        <span class="c1"># cell_input_dim = number of cell-line genes (from cell_filtered_by config)</span>
+        <span class="k">return</span> <span class="n">Transynergy_Liu</span><span class="p">(</span>
+            <span class="n">d_input</span><span class="o">=</span><span class="mi">3645</span><span class="p">,</span> <span class="n">d_model</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">n_feature_type</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">cell_input_dim</span><span class="o">=</span><span class="n">cell_input_dim</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"pairwise"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.pairwise</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pairwise</span>
+        <span class="k">return</span> <span class="n">Pairwise</span><span class="p">(</span>
+            <span class="n">d_input</span><span class="o">=</span><span class="mi">3460</span><span class="p">,</span> <span class="n">d_model</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">n_feature_type</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="mf">0.2</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"multitaskdnn_kim"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.multitaskdnn_kim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Multitaskdnn_Kim</span>
+        <span class="k">return</span> <span class="n">Multitaskdnn_Kim</span><span class="p">(</span>
+            <span class="n">cell_channels</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">drug_fp_channels</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">drug_tg_channels</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"matchmaker_brahim"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.matchmaker_brahim</span><span class="w"> </span><span class="kn">import</span> <span class="n">MatchMaker_Brahim</span>
+        <span class="k">return</span> <span class="n">MatchMaker_Brahim</span><span class="p">(</span>
+            <span class="n">cell_channels</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">drug_channels</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.5</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"deepdds_wang"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.deepdds_wang</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeepDDS_Wang</span>
+        <span class="k">return</span> <span class="n">DeepDDS_Wang</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"TGSynergy"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.TGSynergy</span><span class="w"> </span><span class="kn">import</span> <span class="n">TGSynergy</span>
+        <span class="k">return</span> <span class="n">TGSynergy</span><span class="p">(</span><span class="n">cluster_predefine</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">model_name</span> <span class="o">==</span> <span class="s2">"graphsynergy"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models.graphsynergy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Graphsynergy</span>
+        <span class="k">return</span> <span class="n">Graphsynergy</span><span class="p">(</span><span class="n">graph</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dpi_dict</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cpi_dict</span><span class="o">=</span><span class="n">args</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown model: </span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">get_model</span><span class="p">(</span><span class="s2">"deepsynergy_preuer"</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Chengqi Xu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

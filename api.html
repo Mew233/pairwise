@@ -1,0 +1,461 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference &mdash; PAIRWISE 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Datasets &amp; Weights" href="datasets.html" />
+    <link rel="prev" title="SHAP Explainability &amp; Pathway Attribution" href="tutorials/explainability_shap.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            PAIRWISE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About PAIRWISE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="about.html#multi-modal-architecture">Multi-Modal Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#included-models-baselines">Included Models &amp; Baselines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#citation">Citation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#system-dependencies">System dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#install-pairwise">Install PAIRWISE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#data-and-pretrained-weights">Data and Pretrained Weights</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/quickstart.html">Quickstart: Inference &amp; Training</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/quickstart.html#python-api-load-pretrained-model-and-predict">1. Python API: Load Pretrained Model and Predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/quickstart.html#python-api-train-from-scratch">2. Python API: Train from Scratch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/quickstart.html#command-line-interface">3. Command-Line Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/benchmark_p13.html">p13 Pan-Cancer Benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/benchmark_p13.html#fold-cross-validation">5-Fold Cross-Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/benchmark_p13.html#held-out-test-set-60-927-combinations-17-686-positive">Held-Out Test Set (60,927 Combinations, 17,686 Positive)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/benchmark_p13.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/patient_stratification.html">DLBCL Patient Stratification &amp; Survival</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/patient_stratification.html#run-the-stratification-pipeline">Run the Stratification Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/patient_stratification.html#multivariable-cox-results-n-229">Multivariable Cox Results (<span class="math notranslate nohighlight">\(n = 229\)</span>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/explainability_shap.html">SHAP Explainability &amp; Pathway Attribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/explainability_shap.html#run-shap-attribution">Run SHAP Attribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials/explainability_shap.html#modality-attribution-shares-30-combination-analysis">Modality Attribution Shares (30-Combination Analysis)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-pairwise.api">High-Level API: <code class="docutils literal notranslate"><span class="pre">pairwise.api</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.api.loadpairwise"><code class="docutils literal notranslate"><span class="pre">loadpairwise()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.api.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-pairwise.models.pairwise">Core Model Architecture: <code class="docutils literal notranslate"><span class="pre">pairwise.models.pairwise</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.models.pairwise.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.models.pairwise.AE"><code class="docutils literal notranslate"><span class="pre">AE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.models.pairwise.Pairwise"><code class="docutils literal notranslate"><span class="pre">Pairwise</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-pairwise.get_model">Model Factory: <code class="docutils literal notranslate"><span class="pre">pairwise.get_model</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.get_model.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-pairwise.pipeline">Training &amp; Evaluation Pipeline: <code class="docutils literal notranslate"><span class="pre">pairwise.pipeline</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.pipeline.prepare_data"><code class="docutils literal notranslate"><span class="pre">prepare_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.pipeline.training"><code class="docutils literal notranslate"><span class="pre">training()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.pipeline.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-pairwise.paths">Paths &amp; Reproducible Seeding: <code class="docutils literal notranslate"><span class="pre">pairwise.paths</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pairwise.seeding</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.paths.data_path"><code class="docutils literal notranslate"><span class="pre">data_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.paths.results_path"><code class="docutils literal notranslate"><span class="pre">results_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.paths.weights_path"><code class="docutils literal notranslate"><span class="pre">weights_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.paths.config_path"><code class="docutils literal notranslate"><span class="pre">config_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.paths.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.seeding.get_seed"><code class="docutils literal notranslate"><span class="pre">get_seed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pairwise.seeding.seed_everything"><code class="docutils literal notranslate"><span class="pre">seed_everything()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">Datasets &amp; Weights</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#gold-standard-p13-synergy-dataset">Gold-Standard <code class="docutils literal notranslate"><span class="pre">p13</span></code> Synergy Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#feature-banks-data">Feature Banks (<code class="docutils literal notranslate"><span class="pre">data/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#pretrained-model-checkpoints-weights">Pretrained Model Checkpoints (<code class="docutils literal notranslate"><span class="pre">weights/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reproducibility</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reproducibility.html">Manuscript Reproducibility</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PAIRWISE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="api-reference">
+<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+<section id="module-pairwise.api">
+<span id="high-level-api-pairwise-api"></span><h2>High-Level API: <code class="docutils literal notranslate"><span class="pre">pairwise.api</span></code><a class="headerlink" href="#module-pairwise.api" title="Link to this heading"></a></h2>
+<p>High-level API for PAIRWISE</p>
+<p>This module provides <code class="docutils literal notranslate"><span class="pre">loadpairwise()</span></code> and a <code class="docutils literal notranslate"><span class="pre">Trainer</span></code> class so that the
+example notebook and downstream scripts can use a clean three-method workflow:</p>
+<blockquote>
+<div><p>model = loadpairwise(‘checkpoint.pth’, map_location=’cpu’)
+pred, df_pred = model.predict(features)
+model.extract(features)</p>
+</div></blockquote>
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.api.loadpairwise">
+<span class="sig-prename descclassname"><span class="pre">pairwise.api.</span></span><span class="sig-name descname"><span class="pre">loadpairwise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">checkpoint_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map_location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pairwise'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/api.html#loadpairwise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.api.loadpairwise" title="Link to this definition"></a></dt>
+<dd><p>Load a trained PAIRWISE model from a checkpoint.</p>
+<p>Mirrors <code class="docutils literal notranslate"><span class="pre">compass.loadcompass</span></code>.  Returns a <code class="docutils literal notranslate"><span class="pre">Pairwise</span></code> model with weights
+loaded, ready for <code class="docutils literal notranslate"><span class="pre">.predict()</span></code> and <code class="docutils literal notranslate"><span class="pre">.extract()</span></code> calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>checkpoint_path</strong> (<em>str</em>) – Path to a <code class="docutils literal notranslate"><span class="pre">.pth</span></code> file (PyTorch <code class="docutils literal notranslate"><span class="pre">state_dict</span></code>).  Can be a relative
+path under <code class="docutils literal notranslate"><span class="pre">PAIRWISE_WEIGHTS_DIR</span></code> or an absolute path.</p></li>
+<li><p><strong>map_location</strong> (<em>str</em><em> or </em><em>torch.device</em>) – Device to map the weights to.  Use <code class="docutils literal notranslate"><span class="pre">'cpu'</span></code> if no GPU is available.</p></li>
+<li><p><strong>model_name</strong> (<em>str</em>) – Model architecture to instantiate (default <code class="docutils literal notranslate"><span class="pre">'pairwise'</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Model instance with loaded weights, on the specified device.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pairwise.models.pairwise.Pairwise" title="pairwise.models.pairwise.Pairwise">Pairwise</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pairwise.api.Trainer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pairwise.api.</span></span><span class="sig-name descname"><span class="pre">Trainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pairwise'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">synergy_df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p13'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv_folds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/api.html#Trainer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.api.Trainer" title="Link to this definition"></a></dt>
+<dd><p>High-level training wrapper for PAIRWISE.</p>
+<p>Mirrors the COMPASS <code class="docutils literal notranslate"><span class="pre">PreTrainer</span></code> pattern: configure hyperparameters at
+construction time, then call <code class="docutils literal notranslate"><span class="pre">.train()</span></code> to run the full 5-fold
+cross-validation training loop.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_name</strong> (<em>str</em>) – Architecture to train (default <code class="docutils literal notranslate"><span class="pre">'pairwise'</span></code>).</p></li>
+<li><p><strong>synergy_df</strong> (<em>str</em>) – Benchmark dataset (<code class="docutils literal notranslate"><span class="pre">'p13'</span></code> or <code class="docutils literal notranslate"><span class="pre">'Customized'</span></code>).</p></li>
+<li><p><strong>lr</strong> (<em>float</em>) – Learning rate for Adam (default <code class="docutils literal notranslate"><span class="pre">1e-4</span></code>, matching the manuscript).</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>) – Mini-batch size (default 256).</p></li>
+<li><p><strong>epochs</strong> (<em>int</em>) – Maximum number of epochs per fold (default 50).</p></li>
+<li><p><strong>cv_folds</strong> (<em>int</em>) – Number of cross-validation folds (default 5).</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed controlling all stochasticity (default 42).</p></li>
+<li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em>) – Compute device.  Defaults to CUDA if available, else CPU.</p></li>
+<li><p><strong>work_dir</strong> (<em>str</em>) – Working directory holding <code class="docutils literal notranslate"><span class="pre">data/</span></code>, <code class="docutils literal notranslate"><span class="pre">results/</span></code>, <code class="docutils literal notranslate"><span class="pre">weights/</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span><span class="n">lr</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="p">,</span> <span class="n">checkpoint</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">val_results</span> <span class="o">=</span> <span class="n">trainer</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">checkpoint</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="pairwise.api.Trainer.train">
+<span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/api.html#Trainer.train"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.api.Trainer.train" title="Link to this definition"></a></dt>
+<dd><p>Run the full training pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>model</strong> (<em>nn.Module</em>) – The trained model architecture (weights loaded from best fold).</p></li>
+<li><p><strong>checkpoint_path</strong> (<em>str</em>) – Path to the best checkpoint on disk.</p></li>
+<li><p><strong>val_results</strong> (<em>dict</em>) – Evaluation metrics on the held-out test set.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pairwise.api.Trainer.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoint_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/api.html#Trainer.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.api.Trainer.evaluate" title="Link to this definition"></a></dt>
+<dd><p>Evaluate a trained model on the held-out test set.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-pairwise.models.pairwise">
+<span id="core-model-architecture-pairwise-models-pairwise"></span><h2>Core Model Architecture: <code class="docutils literal notranslate"><span class="pre">pairwise.models.pairwise</span></code><a class="headerlink" href="#module-pairwise.models.pairwise" title="Link to this heading"></a></h2>
+<p>Our implementation of PAIRWISE is based on multi-modal transformers, with a dual-encoder architecture that processes drug and cell features separately before combining them for synergy prediction. The model is designed to handle various types of input features, including drug-target interactions, chemical fingerprints, and cell line transcriptomic profiles.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.Encoder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pairwise.models.pairwise.</span></span><span class="sig-name descname"><span class="pre">Encoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#Encoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.Encoder" title="Link to this definition"></a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.Encoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#Encoder.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.Encoder.forward" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.AE">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pairwise.models.pairwise.</span></span><span class="sig-name descname"><span class="pre">AE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#AE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.AE" title="Link to this definition"></a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.AE.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#AE.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.AE.forward" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.AE.encode">
+<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#AE.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.AE.encode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.AE.decode">
+<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#AE.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.AE.decode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.Pairwise">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pairwise.models.pairwise.</span></span><span class="sig-name descname"><span class="pre">Pairwise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#Pairwise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.Pairwise" title="Link to this definition"></a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.Pairwise.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/models/pairwise.html#Pairwise.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.models.pairwise.Pairwise.forward" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.Pairwise.extract">
+<span class="sig-name descname"><span class="pre">extract</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meta_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pairwise.models.pairwise.Pairwise.extract" title="Link to this definition"></a></dt>
+<dd><p>Extract intermediate representations from a trained PAIRWISE model.</p>
+<p>Mirrors <code class="docutils literal notranslate"><span class="pre">compass.loadcompass().extract(df_tpm)</span></code>.  Returns four
+feature matrices:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">df_cell</span></code>: transcriptome autoencoder embeddings</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df_fp</span></code>: chemical token representations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df_e1</span></code>: coarse-grained dual-encoder features</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df_e2</span></code>: gene-level encoder features</p></li>
+</ul>
+<p>These can be used for downstream tasks such as building a Cox model
+for survival prediction or a logistic regression for response.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pairwise.models.pairwise.Pairwise.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meta_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pairwise.models.pairwise.Pairwise.predict" title="Link to this definition"></a></dt>
+<dd><p>Predict synergy probabilities for a set of drug–drug–cell triples.</p>
+<p>Mirrors <code class="docutils literal notranslate"><span class="pre">compass.loadcompass().predict(df_tpm)</span></code>.  Accepts the feature
+format produced by <code class="docutils literal notranslate"><span class="pre">load_features</span></code> in the example notebook:</p>
+<blockquote>
+<div><p>meta, T = load_features(‘predict.npz’, ‘predict_meta.csv’)
+model = loadpairwise(‘best_model_pairwise.pth’)
+probs, df_pred = model.predict(meta, T)</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>meta_df</strong> (<em>pandas.DataFrame</em>) – Metadata with columns <code class="docutils literal notranslate"><span class="pre">drug1</span></code>, <code class="docutils literal notranslate"><span class="pre">drug2</span></code>, <code class="docutils literal notranslate"><span class="pre">cell</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">drug_row</span></code>, <code class="docutils literal notranslate"><span class="pre">drug_col</span></code>, <code class="docutils literal notranslate"><span class="pre">DepMap_ID</span></code>).</p></li>
+<li><p><strong>features</strong> (<em>tuple</em><em> or </em><em>dict</em>) – Either a <code class="docutils literal notranslate"><span class="pre">(dts_array,</span> <span class="pre">fps_array,</span> <span class="pre">cell_array)</span></code> tuple of numpy arrays,
+or the <code class="docutils literal notranslate"><span class="pre">T</span></code> object returned by <code class="docutils literal notranslate"><span class="pre">load_features</span></code>.</p></li>
+<li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em>) – Compute device.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>) – Inference batch size.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>probs</strong> (<em>numpy.ndarray</em>) – Synergy probability for each row.</p></li>
+<li><p><strong>df_pred</strong> (<em>pandas.DataFrame</em>) – Same rows as <code class="docutils literal notranslate"><span class="pre">meta_df</span></code> with an added <code class="docutils literal notranslate"><span class="pre">prediction</span></code> column.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-pairwise.get_model">
+<span id="model-factory-pairwise-get-model"></span><h2>Model Factory: <code class="docutils literal notranslate"><span class="pre">pairwise.get_model</span></code><a class="headerlink" href="#module-pairwise.get_model" title="Link to this heading"></a></h2>
+<p>Construct a model by name.</p>
+<p>DeepDDS needs <code class="docutils literal notranslate"><span class="pre">torchdrug</span></code>;
+TGSynergy / GraphSynergy need geometric extras) do not block loading PAIRWISE.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.get_model.get_model">
+<span class="sig-prename descclassname"><span class="pre">pairwise.get_model.</span></span><span class="sig-name descname"><span class="pre">get_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_input_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4298</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/get_model.html#get_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.get_model.get_model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-pairwise.pipeline">
+<span id="training-evaluation-pipeline-pairwise-pipeline"></span><h2>Training &amp; Evaluation Pipeline: <code class="docutils literal notranslate"><span class="pre">pairwise.pipeline</span></code><a class="headerlink" href="#module-pairwise.pipeline" title="Link to this heading"></a></h2>
+<p>A collection of full training and evaluation pipelines.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.pipeline.prepare_data">
+<span class="sig-prename descclassname"><span class="pre">pairwise.pipeline.</span></span><span class="sig-name descname"><span class="pre">prepare_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/pipeline.html#prepare_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.pipeline.prepare_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.pipeline.training">
+<span class="sig-prename descclassname"><span class="pre">pairwise.pipeline.</span></span><span class="sig-name descname"><span class="pre">training</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X_cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_drug</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y_ic1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y_ic2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/pipeline.html#training"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.pipeline.training" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.pipeline.evaluate">
+<span class="sig-prename descclassname"><span class="pre">pairwise.pipeline.</span></span><span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_val_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/pipeline.html#evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.pipeline.evaluate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-pairwise.paths">
+<span id="paths-reproducible-seeding-pairwise-paths-pairwise-seeding"></span><h2>Paths &amp; Reproducible Seeding: <code class="docutils literal notranslate"><span class="pre">pairwise.paths</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pairwise.seeding</span></code><a class="headerlink" href="#module-pairwise.paths" title="Link to this heading"></a></h2>
+<p>Filesystem roots for data, results, weights and configs.</p>
+<p>Every location is resolved at import time from an environment variable and
+falls back to a directory under the current working directory, so an installed
+copy of the package never reads from inside <code class="docutils literal notranslate"><span class="pre">site-packages</span></code>.</p>
+<blockquote>
+<div><p>PAIRWISE_HOME         working root that holds data/, results/, weights/
+PAIRWISE_DATA_ROOT    input data       (default $PAIRWISE_HOME/data)
+PAIRWISE_RESULTS_DIR  written outputs  (default $PAIRWISE_HOME/results)
+PAIRWISE_WEIGHTS_DIR  checkpoints      (default $PAIRWISE_HOME/weights)
+PAIRWISE_CONFIG_DIR   model configs    (default the configs/ shipped here)</p>
+</div></blockquote>
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.paths.data_path">
+<span class="sig-prename descclassname"><span class="pre">pairwise.paths.</span></span><span class="sig-name descname"><span class="pre">data_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">parts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/paths.html#data_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.paths.data_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.paths.results_path">
+<span class="sig-prename descclassname"><span class="pre">pairwise.paths.</span></span><span class="sig-name descname"><span class="pre">results_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">parts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/paths.html#results_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.paths.results_path" title="Link to this definition"></a></dt>
+<dd><p>Path under the results directory, creating parent folders on demand.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.paths.weights_path">
+<span class="sig-prename descclassname"><span class="pre">pairwise.paths.</span></span><span class="sig-name descname"><span class="pre">weights_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">parts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/paths.html#weights_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.paths.weights_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.paths.config_path">
+<span class="sig-prename descclassname"><span class="pre">pairwise.paths.</span></span><span class="sig-name descname"><span class="pre">config_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/paths.html#config_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.paths.config_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.paths.describe">
+<span class="sig-prename descclassname"><span class="pre">pairwise.paths.</span></span><span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/paths.html#describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.paths.describe" title="Link to this definition"></a></dt>
+<dd><p>Human-readable dump of the resolved roots, for run logs.</p>
+</dd></dl>
+
+<p id="module-pairwise.seeding">Single source of truth for the random seed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--seed</span></code> used to be accepted on the command line but ignored, because every
+split and weight initialisation hard-coded 42. Everything now routes through
+<code class="docutils literal notranslate"><span class="pre">get_seed(args)</span></code> so a run is reproducible from its recorded seed alone.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.seeding.get_seed">
+<span class="sig-prename descclassname"><span class="pre">pairwise.seeding.</span></span><span class="sig-name descname"><span class="pre">get_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/seeding.html#get_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.seeding.get_seed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pairwise.seeding.seed_everything">
+<span class="sig-prename descclassname"><span class="pre">pairwise.seeding.</span></span><span class="sig-name descname"><span class="pre">seed_everything</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pairwise/seeding.html#seed_everything"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pairwise.seeding.seed_everything" title="Link to this definition"></a></dt>
+<dd><p>Seed all RNG sources and force deterministic cuDNN.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorials/explainability_shap.html" class="btn btn-neutral float-left" title="SHAP Explainability &amp; Pathway Attribution" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="datasets.html" class="btn btn-neutral float-right" title="Datasets &amp; Weights" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Chengqi Xu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,836 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pairwise.pipeline &mdash; PAIRWISE 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PAIRWISE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about.html">About PAIRWISE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#multi-modal-architecture">Multi-Modal Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#included-models-baselines">Included Models &amp; Baselines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about.html#citation">Citation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#system-dependencies">System dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#install-pairwise">Install PAIRWISE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#data-and-pretrained-weights">Data and Pretrained Weights</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/quickstart.html">Quickstart: Inference &amp; Training</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#python-api-load-pretrained-model-and-predict">1. Python API: Load Pretrained Model and Predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#python-api-train-from-scratch">2. Python API: Train from Scratch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/quickstart.html#command-line-interface">3. Command-Line Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/benchmark_p13.html">p13 Pan-Cancer Benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#fold-cross-validation">5-Fold Cross-Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#held-out-test-set-60-927-combinations-17-686-positive">Held-Out Test Set (60,927 Combinations, 17,686 Positive)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/benchmark_p13.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/patient_stratification.html">DLBCL Patient Stratification &amp; Survival</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/patient_stratification.html#run-the-stratification-pipeline">Run the Stratification Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/patient_stratification.html#multivariable-cox-results-n-229">Multivariable Cox Results (<span class="math notranslate nohighlight">\(n = 229\)</span>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/explainability_shap.html">SHAP Explainability &amp; Pathway Attribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/explainability_shap.html#run-shap-attribution">Run SHAP Attribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials/explainability_shap.html#modality-attribution-shares-30-combination-analysis">Modality Attribution Shares (30-Combination Analysis)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.api">High-Level API: <code class="docutils literal notranslate"><span class="pre">pairwise.api</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.api.loadpairwise"><code class="docutils literal notranslate"><span class="pre">loadpairwise()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.api.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.models.pairwise">Core Model Architecture: <code class="docutils literal notranslate"><span class="pre">pairwise.models.pairwise</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.AE"><code class="docutils literal notranslate"><span class="pre">AE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.models.pairwise.Pairwise"><code class="docutils literal notranslate"><span class="pre">Pairwise</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.get_model">Model Factory: <code class="docutils literal notranslate"><span class="pre">pairwise.get_model</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.get_model.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.pipeline">Training &amp; Evaluation Pipeline: <code class="docutils literal notranslate"><span class="pre">pairwise.pipeline</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.prepare_data"><code class="docutils literal notranslate"><span class="pre">prepare_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.training"><code class="docutils literal notranslate"><span class="pre">training()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.pipeline.evaluate"><code class="docutils literal notranslate"><span class="pre">evaluate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#module-pairwise.paths">Paths &amp; Reproducible Seeding: <code class="docutils literal notranslate"><span class="pre">pairwise.paths</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pairwise.seeding</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.data_path"><code class="docutils literal notranslate"><span class="pre">data_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.results_path"><code class="docutils literal notranslate"><span class="pre">results_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.weights_path"><code class="docutils literal notranslate"><span class="pre">weights_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.config_path"><code class="docutils literal notranslate"><span class="pre">config_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.paths.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.seeding.get_seed"><code class="docutils literal notranslate"><span class="pre">get_seed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#pairwise.seeding.seed_everything"><code class="docutils literal notranslate"><span class="pre">seed_everything()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Datasets &amp; Weights</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#gold-standard-p13-synergy-dataset">Gold-Standard <code class="docutils literal notranslate"><span class="pre">p13</span></code> Synergy Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#feature-banks-data">Feature Banks (<code class="docutils literal notranslate"><span class="pre">data/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets.html#pretrained-model-checkpoints-weights">Pretrained Model Checkpoints (<code class="docutils literal notranslate"><span class="pre">weights/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reproducibility</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reproducibility.html">Manuscript Reproducibility</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PAIRWISE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pairwise.pipeline</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pairwise.pipeline</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">    A collection of full training and evaluation pipelines.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.seeding</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_seed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="n">weights_path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span> 
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">joblib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">dump</span><span class="p">,</span> <span class="n">load</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_auc_score</span><span class="p">,</span><span class="n">average_precision_score</span><span class="p">,</span><span class="n">cohen_kappa_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fbeta_score</span><span class="p">,</span><span class="n">accuracy_score</span><span class="p">,</span><span class="n">precision_score</span><span class="p">,</span><span class="n">recall_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span><span class="p">,</span> <span class="n">KFold</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_val_score</span><span class="p">,</span> <span class="n">cross_validate</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.prepare_data</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.select_features</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.get_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.dataloader</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataloader</span><span class="p">,</span> <span class="n">dataloader_graph</span><span class="p">,</span> <span class="n">k_fold_trainer</span><span class="p">,</span> <span class="n">k_fold_trainer_graph</span><span class="p">,</span> <span class="n">evaluator</span><span class="p">,</span> <span class="n">evaluator_graph</span><span class="p">,</span>\
+    <span class="n">k_fold_trainer_graph_TGSynergy</span><span class="p">,</span><span class="n">evaluator_graph_TGSynergy</span><span class="p">,</span> <span class="n">k_fold_trainer_graph_trans</span><span class="p">,</span> <span class="n">evaluator_graph_trans</span><span class="p">,</span>\
+        <span class="n">k_fold_trainer_graph_combonet</span><span class="p">,</span><span class="n">evaluator_graph_combonet</span><span class="p">,</span> <span class="n">best_model_path</span><span class="p">,</span> <span class="n">_split_tag</span><span class="p">,</span> <span class="n">_ckpt_save_path</span><span class="p">,</span> <span class="n">_ckpt_load_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.dataloader</span><span class="w"> </span><span class="kn">import</span> <span class="n">SHAP</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch_geometric.data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utilitis</span><span class="w"> </span><span class="kn">import</span> <span class="n">smile_to_graph</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Path to test_idx file, suffixed by split tag if present."""</span>
+    <span class="n">split</span> <span class="o">=</span> <span class="n">_split_tag</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'_</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">split</span> <span class="k">else</span> <span class="s1">''</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'test_idx</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">.txt'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lookup_drug_feature</span><span class="p">(</span><span class="n">feat_dict</span><span class="p">,</span> <span class="n">drug_id</span><span class="p">,</span> <span class="n">feat_type</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return drug feature; zero-fill missing GROVER embeddings (see survival inference)."""</span>
+    <span class="n">drug_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">drug_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">drug_id</span> <span class="ow">in</span> <span class="n">feat_dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">feat_dict</span><span class="p">[</span><span class="n">drug_id</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">feat_type</span> <span class="o">==</span> <span class="s1">'smiles_grover'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3285</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Drug </span><span class="si">{</span><span class="n">drug_id</span><span class="si">}</span><span class="s2"> missing from </span><span class="si">{</span><span class="n">feat_type</span><span class="si">}</span><span class="s2"> features"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="prepare_data">
+<a class="viewcode-back" href="../../api.html#pairwise.pipeline.prepare_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_data</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
+    <span class="n">_configs_</span> <span class="o">=</span> <span class="n">configuration_from_json</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">_configs_</span><span class="p">[</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">]</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"loading synergy dataset ..."</span><span class="p">)</span>
+    <span class="n">synergy_df</span> <span class="o">=</span> <span class="n">load_synergy</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s1">'synergy_df'</span><span class="p">],</span><span class="n">args</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"loading drug features ..."</span><span class="p">)</span>
+    <span class="n">drugFeature_dicts</span> <span class="o">=</span> <span class="n">load_drug_features</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"loading cell line features ..."</span><span class="p">)</span>
+    <span class="n">cellFeatures_dicts</span> <span class="o">=</span> <span class="n">load_cellline_features</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s1">'cell_df'</span><span class="p">],</span><span class="n">args</span><span class="p">)</span>
+
+
+    <span class="c1"># get full drug set and cell line set</span>
+    <span class="n">drugset</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="p">[</span><span class="s1">'drug1'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">+</span> <span class="n">synergy_df</span><span class="p">[</span><span class="s1">'drug2'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">cellset</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="p">[</span><span class="s1">'cell'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+    <span class="c1"># Cleaning synergy data. Drugs not in drug–target interaction(DTI) are removed</span>
+    <span class="n">selected_drugs</span> <span class="o">=</span> <span class="n">get_drug</span><span class="p">(</span><span class="n">drugset</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">drug features contructed"</span><span class="p">)</span>
+
+    <span class="c1"># Cleaning synergy data. Cells not having top variance genes are removed</span>
+    <span class="c1">## Cell feats: multi-omics dataset / get_cell select top genes by variance or kegg pathway</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">cell_omics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"exp"</span><span class="p">,</span><span class="s2">"cn"</span><span class="p">,</span><span class="s2">"mut"</span><span class="p">]:</span>
+        <span class="n">cell_feats</span><span class="p">,</span> <span class="n">selected_cells</span><span class="p">,</span> <span class="n">selected_genes</span> <span class="o">=</span> <span class="n">get_cell</span><span class="p">(</span><span class="n">cellFeatures_dicts</span><span class="p">,</span> <span class="n">cellset</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s1">'cell_omics'</span><span class="p">],</span> \
+            <span class="n">config</span><span class="p">[</span><span class="s1">'cell_filtered_by'</span><span class="p">],</span> <span class="n">config</span><span class="p">[</span><span class="s1">'get_cellfeature_concated'</span><span class="p">])</span>
+        <span class="c1">## Save selected genes for SHAPLEY analysis</span>
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="s1">'selected_genes.txt'</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">selected_genes</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">cell_omics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'GNN_cell'</span><span class="p">:</span>
+        <span class="c1">#这里load了更多的cell</span>
+        <span class="c1"># cell_feats, selected_cells = cellFeatures_dicts, get_GNNCell()</span>
+        <span class="c1">#为了与其他模型保持一致, 这里选择的cell只有1000个基因map到的</span>
+        <span class="n">cell_feats</span><span class="p">,</span> <span class="n">selected_cells</span> <span class="o">=</span> <span class="n">cellFeatures_dicts</span><span class="p">,</span> <span class="n">get_GNNCell</span><span class="p">(</span><span class="n">cellFeatures_dicts</span><span class="p">,</span> <span class="n">cellset</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"cell line features constructed"</span><span class="p">)</span>
+    <span class="n">synergy_df</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="p">[(</span><span class="n">synergy_df</span><span class="p">[</span><span class="s1">'drug1'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">selected_drugs</span><span class="p">))</span>\
+        <span class="o">&amp;</span><span class="p">(</span><span class="n">synergy_df</span><span class="p">[</span><span class="s1">'drug2'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">selected_drugs</span><span class="p">))</span><span class="o">&amp;</span><span class="p">(</span><span class="n">synergy_df</span><span class="p">[</span><span class="s1">'cell'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">selected_cells</span><span class="p">))]</span>
+    
+    <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="s1">'processed_synergydf_</span><span class="si">%s</span><span class="s1">.csv'</span> <span class="o">%</span> <span class="n">args</span><span class="o">.</span><span class="n">synergy_df</span><span class="p">)</span>
+    <span class="n">synergy_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">","</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Synergy triplets are: "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="si">{}</span><span class="s2"> drugs:"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">selected_drugs</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="si">{}</span><span class="s2"> cells:"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">selected_cells</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="si">{}</span><span class="s2"> rows:"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">generating cell line features..."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">config</span><span class="p">[</span><span class="s1">'get_cellfeature_concated'</span><span class="p">]</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="c1"># in this case, cell_fets stores a dataframe containing features</span>
+        <span class="n">X_cell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cell_feats</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">X_cell</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">cell_feats</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s1">'cell'</span><span class="p">]]</span><span class="o">.</span><span class="n">values</span>
+
+        <span class="c1"># 这里对于hetergnn, 只return cell line name</span>
+        <span class="k">if</span> <span class="n">config</span><span class="p">[</span><span class="s1">'model_name'</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"hetergnn"</span><span class="p">:</span>
+            <span class="n">pesduoX_cell</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="c1"># need to get unique value from string of cell</span>
+                <span class="n">int_cell</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\d+'</span><span class="p">,</span><span class="n">row</span><span class="p">[</span><span class="s1">'cell'</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">pesduoX_cell</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">int_cell</span><span class="p">)</span>
+            <span class="n">X_cell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pesduoX_cell</span><span class="p">)</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">X_cell</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">feat_type</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s1">'cell_omics'</span><span class="p">]:</span>
+        <span class="c1">### 需要修改, append到一个list</span>
+            <span class="k">if</span> <span class="n">feat_type</span><span class="o">==</span><span class="s1">'GNN_cell'</span><span class="p">:</span>
+                <span class="n">temp_X_cell</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                    <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                    <span class="c1">## This is graph. append graph object to list</span>
+                    <span class="n">temp_X_cell</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cell_feats</span><span class="p">[</span><span class="n">feat_type</span><span class="p">][</span><span class="n">row</span><span class="p">[</span><span class="s1">'cell'</span><span class="p">]])</span>
+                <span class="n">X_cell</span><span class="p">[</span><span class="n">feat_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_X_cell</span>
+            
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">feat_type</span><span class="p">,</span> <span class="n">cell_feats</span><span class="p">[</span><span class="n">feat_type</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">temp_cell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cell_feats</span><span class="p">[</span><span class="n">feat_type</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                    <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                    <span class="n">temp_cell</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">cell_feats</span><span class="p">[</span><span class="n">feat_type</span><span class="p">][</span><span class="n">row</span><span class="p">[</span><span class="s1">'cell'</span><span class="p">]]</span><span class="o">.</span><span class="n">values</span>
+                <span class="n">X_cell</span><span class="p">[</span><span class="n">feat_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_cell</span>
+    
+
+    <span class="k">if</span> <span class="n">config</span><span class="p">[</span><span class="s1">'get_cellfeature_concated'</span><span class="p">]</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"cell features: "</span><span class="p">,</span> <span class="n">X_cell</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"cell features:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">X_cell</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+
+
+    <span class="c1"># generate matrices for drug features</span>
+    <span class="c1"># first generate individual data matrices for drug1 and drug2 and different feat types</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">generating drug features..."</span><span class="p">)</span>
+    <span class="n">drug_mat_dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">feat_type</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s1">'drug_omics'</span><span class="p">]:</span>
+<span class="c1">### 需要修改, append到一个list</span>
+        <span class="k">if</span> <span class="n">feat_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'smiles2graph'</span><span class="p">,</span><span class="s1">'smiles2graph_TGSynergy'</span><span class="p">,</span><span class="s1">'smiles'</span><span class="p">,</span><span class="s1">'smiles_grover'</span><span class="p">]:</span>
+            <span class="n">temp_X_drug1</span><span class="p">,</span> <span class="n">temp_X_drug2</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="c1">## This is graph. append graph object to list</span>
+                <span class="n">temp_X_drug1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_lookup_drug_feature</span><span class="p">(</span><span class="n">drugFeature_dicts</span><span class="p">[</span><span class="n">feat_type</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">'drug1'</span><span class="p">],</span> <span class="n">feat_type</span><span class="p">))</span>
+                <span class="n">temp_X_drug2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_lookup_drug_feature</span><span class="p">(</span><span class="n">drugFeature_dicts</span><span class="p">[</span><span class="n">feat_type</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">'drug2'</span><span class="p">],</span> <span class="n">feat_type</span><span class="p">))</span>
+
+        <span class="k">elif</span> <span class="n">feat_type</span> <span class="o">==</span><span class="s1">'hetero_graph'</span><span class="p">:</span>
+
+            <span class="n">temp_X_drug1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="n">temp_X_drug2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">temp_X_drug1</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'drug1'</span><span class="p">])</span>
+                <span class="n">temp_X_drug2</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'drug2'</span><span class="p">])</span>
+
+        <span class="c1">#    pass </span>
+
+        <span class="c1">## this is valid for tabular features</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">dim</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="n">feat_type</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">temp_X_drug1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dim</span><span class="p">))</span>
+            <span class="n">temp_X_drug2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dim</span><span class="p">))</span>
+            <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="s1">'drug_target_rwr'</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="s1">'drug_target_rwr'</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">synergy_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">synergy_df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">temp_X_drug1</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="n">feat_type</span><span class="p">][</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'drug1'</span><span class="p">])]</span>
+                <span class="n">temp_X_drug2</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="n">feat_type</span><span class="p">][</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'drug2'</span><span class="p">])]</span>
+
+        <span class="n">drug_mat_dict</span><span class="p">[</span><span class="n">feat_type</span><span class="o">+</span><span class="s2">"_1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_X_drug1</span>
+        <span class="n">drug_mat_dict</span><span class="p">[</span><span class="n">feat_type</span><span class="o">+</span><span class="s2">"_2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_X_drug2</span>
+
+    <span class="c1"># now aggregate drug features based on whether they should be summed (drug1+drug2)</span>
+    <span class="n">X_drug_temp</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">config</span><span class="p">[</span><span class="s1">'get_drugs_summed'</span><span class="p">]</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">feat_type</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s1">'drug_omics'</span><span class="p">]:</span>
+            <span class="n">temp_X</span> <span class="o">=</span> <span class="n">drug_mat_dict</span><span class="p">[</span><span class="n">feat_type</span><span class="o">+</span><span class="s2">"_1"</span><span class="p">]</span> <span class="o">+</span> <span class="n">drug_mat_dict</span><span class="p">[</span><span class="n">feat_type</span><span class="o">+</span><span class="s2">"_2"</span><span class="p">]</span>
+            <span class="n">X_drug_temp</span><span class="p">[</span><span class="n">feat_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_X</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">X_drug_temp</span> <span class="o">=</span> <span class="n">drug_mat_dict</span>
+    
+    <span class="c1"># now aggregate drug features based on whether they should be concatenatd</span>
+    <span class="k">if</span> <span class="n">config</span><span class="p">[</span><span class="s1">'get_drugfeature_concated'</span><span class="p">]</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+        <span class="n">X_drug</span> <span class="o">=</span> <span class="n">X_drug_temp</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># in this case, drug feature is a numpy array instead of dict of arrays</span>
+        <span class="c1"># X_drug, X_drug1, X_drug2 = {}, {}, {}</span>
+        <span class="c1"># for feat_type in config['drug_omics']:</span>
+        <span class="c1">#     X_drug1[feat_type] = drug_mat_dict[feat_type+"_1"]</span>
+        <span class="c1">#     X_drug2[feat_type] = drug_mat_dict[feat_type+"_2"]</span>
+        <span class="c1"># X_drug['drug_1'] = np.concatenate(list(X_drug1.values()), axis=1)</span>
+        <span class="c1"># X_drug['drug_2'] = np.concatenate(list(X_drug2.values()), axis=1)</span>
+        <span class="n">X_drug</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">X_drug_temp</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    
+
+    <span class="k">if</span> <span class="n">config</span><span class="p">[</span><span class="s1">'get_drugs_summed'</span><span class="p">]</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"drug features: "</span><span class="p">,</span> <span class="n">X_drug</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"drug features"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">X_drug</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">X_drug</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+
+    
+    <span class="n">Y_score</span> <span class="o">=</span> <span class="p">(</span><span class="n">synergy_df</span><span class="p">[</span><span class="s1">'score'</span><span class="p">]</span><span class="o">&gt;</span><span class="n">args</span><span class="o">.</span><span class="n">synergy_thres</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">Y_ic1</span> <span class="o">=</span> <span class="p">(</span><span class="n">synergy_df</span><span class="p">[</span><span class="s1">'ic_1'</span><span class="p">]</span><span class="o">&gt;</span><span class="n">args</span><span class="o">.</span><span class="n">ri_thres</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+        <span class="n">Y_ic2</span> <span class="o">=</span> <span class="p">(</span><span class="n">synergy_df</span><span class="p">[</span><span class="s1">'ic_2'</span><span class="p">]</span><span class="o">&gt;</span><span class="n">args</span><span class="o">.</span><span class="n">ri_thres</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Not using RI here'</span><span class="p">)</span>
+        <span class="n">Y_ic1</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">Y_ic2</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y_score</span><span class="p">,</span> <span class="n">Y_ic1</span><span class="p">,</span> <span class="n">Y_ic2</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">training_baselines</span><span class="p">(</span><span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">external_validation</span><span class="p">:</span>
+        <span class="n">test_size</span> <span class="o">=</span> <span class="mf">0.99999</span> <span class="c1">#0.9999</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">test_size</span> <span class="o">=</span> <span class="mf">0.2</span>
+    <span class="c1"># --------------- baseline  --------------- #</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'LR'</span><span class="p">,</span><span class="s1">'XGBOOST'</span><span class="p">,</span><span class="s1">'RF'</span><span class="p">,</span><span class="s1">'ERT'</span><span class="p">]:</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">X_cell</span><span class="p">,</span><span class="n">X_drug</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+        
+        <span class="c1"># init model</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="c1"># returned for evaluation</span>
+        <span class="n">test_loader</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">test_loader</span><span class="p">[</span><span class="s1">'X_test'</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_test</span>
+        <span class="n">test_loader</span><span class="p">[</span><span class="s1">'actuals'</span><span class="p">]</span> <span class="o">=</span> <span class="n">Y_test</span>
+
+        <span class="c1"># prepare the cross-validation procedure</span>
+        <span class="n">kfold</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">),</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">rfc_fit</span> <span class="o">=</span> <span class="s1">'best_model_</span><span class="si">%s</span><span class="s1">.pth'</span> <span class="o">%</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="c1"># evaluate model</span>
+            <span class="n">cv_results</span> <span class="o">=</span> <span class="n">cross_validate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X_trainval</span><span class="p">,</span> <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">kfold</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">'roc_auc'</span><span class="p">,</span> <span class="n">return_estimator</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="n">cv_results</span><span class="p">[</span><span class="s1">'test_score'</span><span class="p">]</span>
+            <span class="n">rfc_fit</span> <span class="o">=</span> <span class="n">cv_results</span><span class="p">[</span><span class="s1">'estimator'</span><span class="p">]</span>
+            <span class="c1"># select the best</span>
+            <span class="n">rfc_fit</span> <span class="o">=</span> <span class="n">rfc_fit</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">scores</span><span class="p">)]</span>
+            <span class="c1"># save it</span>
+            <span class="n">save_path</span> <span class="o">=</span> <span class="n">weights_path</span><span class="p">(</span><span class="s1">'best_model_</span><span class="si">%s</span><span class="s1">.pth'</span> <span class="o">%</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+            <span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">rfc_fit</span><span class="p">,</span><span class="n">save_path</span><span class="p">)</span>
+            <span class="c1"># should return address at the end</span>
+            <span class="n">rfc_fit</span> <span class="o">=</span> <span class="s1">'best_model_</span><span class="si">%s</span><span class="s1">.pth'</span> <span class="o">%</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span>
+
+    <span class="k">return</span> <span class="n">rfc_fit</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">test_loader</span>
+
+
+<div class="viewcode-block" id="training">
+<a class="viewcode-back" href="../../api.html#pairwise.pipeline.training">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">training</span><span class="p">(</span><span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Y_ic1</span><span class="p">,</span> <span class="n">Y_ic2</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">external_validation</span><span class="p">:</span>
+        <span class="n">test_size</span> <span class="o">=</span> <span class="mi">1</span><span class="o">-</span><span class="mf">0.1</span><span class="o">**</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X_cell</span><span class="p">)))</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="c1">#0.9999,0.99999</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">test_size</span> <span class="o">=</span> <span class="mf">0.2</span>
+    
+    <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="s1">'processed_synergydf_</span><span class="si">%s</span><span class="s1">.csv'</span> <span class="o">%</span> <span class="n">args</span><span class="o">.</span><span class="n">synergy_df</span><span class="p">)</span>
+    <span class="n">processed_synergydf</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">","</span><span class="p">)</span>
+    <span class="n">dummy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">processed_synergydf</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="c1"># --------------- multitask dnn --------------- #</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'multitaskdnn_kim'</span><span class="p">:</span>
+        
+        <span class="c1"># save_path = os.path.join(RESULTS_DIR, 'processed_synergydf_%s.csv' % args.synergy_df)</span>
+        <span class="c1"># processed_synergydf = pd.read_csv(save_path, index_col=0, sep=",")</span>
+        <span class="c1"># dummy = np.array(processed_synergydf.index)</span>
+
+        <span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="p">,</span> \
+        <span class="n">X_fp_drug1_trainval</span><span class="p">,</span> <span class="n">X_fp_drug1_test</span><span class="p">,</span>\
+        <span class="n">X_fp_drug2_trainval</span><span class="p">,</span> <span class="n">X_fp_drug2_test</span><span class="p">,</span>\
+        <span class="n">X_tg_drug1_trainval</span><span class="p">,</span> <span class="n">X_tg_drug1_test</span><span class="p">,</span>\
+        <span class="n">X_tg_drug2_trainval</span><span class="p">,</span> <span class="n">X_tg_drug2_test</span><span class="p">,</span>\
+        <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span>  <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">[</span><span class="s1">'morgan_fingerprint_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'morgan_fingerprint_2'</span><span class="p">],</span> \
+                                <span class="n">X_drug</span><span class="p">[</span><span class="s1">'drug_target_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'drug_target_2'</span><span class="p">],</span><span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span> \
+                                <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+
+        <span class="n">cell_channels</span> <span class="o">=</span> <span class="n">X_cell_trainval</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">drug_fp_channels</span> <span class="o">=</span> <span class="n">X_fp_drug1_trainval</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">drug_tg_channels</span> <span class="o">=</span> <span class="n">X_tg_drug1_trainval</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="c1"># init model, order is important </span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span><span class="n">cell_channels</span><span class="p">,</span><span class="n">drug_fp_channels</span><span class="p">,</span><span class="n">drug_tg_channels</span><span class="p">)</span>
+
+        <span class="c1"># train_val set for k-fold, test set for testing</span>
+        <span class="c1"># should be compatible with fp_drug, tg_drug, fp_drug2, tg_drug2, cell</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader</span><span class="p">(</span>\
+            <span class="n">X_fp_drug1_trainval</span><span class="o">=</span><span class="n">X_fp_drug1_trainval</span><span class="p">,</span> <span class="n">X_fp_drug1_test</span><span class="o">=</span><span class="n">X_fp_drug1_test</span><span class="p">,</span>\
+            <span class="n">X_tg_drug1_trainval</span><span class="o">=</span><span class="n">X_tg_drug1_trainval</span><span class="p">,</span> <span class="n">X_tg_drug1_test</span><span class="o">=</span><span class="n">X_tg_drug1_test</span><span class="p">,</span>\
+            <span class="n">X_fp_drug2_trainval</span><span class="o">=</span><span class="n">X_fp_drug2_trainval</span><span class="p">,</span> <span class="n">X_fp_drug2_test</span><span class="o">=</span><span class="n">X_fp_drug2_test</span><span class="p">,</span>\
+            <span class="n">X_tg_drug2_trainval</span><span class="o">=</span><span class="n">X_tg_drug2_trainval</span><span class="p">,</span> <span class="n">X_tg_drug2_test</span><span class="o">=</span><span class="n">X_tg_drug2_test</span><span class="p">,</span>\
+            <span class="n">X_cell_trainval</span><span class="o">=</span><span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="o">=</span><span class="n">X_cell_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span> <span class="o">=</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span>
+                <span class="p">)</span>
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+   
+<span class="c1"># --------------- deep synergy --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'deepsynergy_preuer'</span><span class="p">:</span>
+        
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">X_cell</span><span class="p">,</span><span class="n">X_drug</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="c1">#X_{}_trainval, X_{}_test, Y_{}_trainval, Y_{}_test, dummy_train, dummy_test(为了shap analysis)</span>
+        <span class="c1"># save_path = os.path.join(RESULTS_DIR, 'processed_synergydf_%s.csv' % args.synergy_df)</span>
+        <span class="c1"># processed_synergydf = pd.read_csv(save_path, index_col=0, sep=",")</span>
+        <span class="c1"># dummy = np.array(processed_synergydf.index)</span>
+
+        <span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span>  <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+        <span class="n">channels</span> <span class="o">=</span> <span class="n">X_trainval</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="c1"># init model</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span><span class="n">channels</span><span class="p">)</span>
+        
+        <span class="c1"># train_val set for k-fold, test set for testing</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader</span><span class="p">(</span><span class="n">X_trainval</span><span class="o">=</span><span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="o">=</span><span class="n">X_test</span><span class="p">,</span> \
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="o">=</span><span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span><span class="p">)</span>
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+<span class="c1"># --------------- combonet / pairwise --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'combonet'</span><span class="p">,</span> <span class="s1">'pairwise'</span><span class="p">]:</span>
+        <span class="n">drug_feat</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">drug_omics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">X</span><span class="p">,</span> <span class="n">X2</span><span class="p">,</span> <span class="n">X3</span> <span class="o">=</span> <span class="p">[],[],[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">fp1</span><span class="p">,</span> <span class="n">fp2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">X_drug</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">drug_feat</span><span class="si">}</span><span class="s1">_1'</span><span class="p">],</span> <span class="n">X_drug</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">drug_feat</span><span class="si">}</span><span class="s1">_2'</span><span class="p">],</span> <span class="n">X_cell</span><span class="p">,</span>\
+            <span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles_grover_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles_grover_2'</span><span class="p">])):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d1</span><span class="p">,</span><span class="n">d2</span><span class="p">)))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+            <span class="n">t2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">fp1</span><span class="p">,</span><span class="n">fp2</span><span class="p">)))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+            <span class="n">t3</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cell</span><span class="p">))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+            <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+            <span class="n">X2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t2</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+            <span class="n">X3</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t3</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+
+        <span class="c1">#len(max(smiles_list, key = len)) is 244</span>
+
+        <span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="p">,</span> <span class="n">X2_trainval</span><span class="p">,</span> <span class="n">X2_test</span><span class="p">,</span>  \
+            <span class="n">X3_trainval</span><span class="p">,</span> <span class="n">X3_test</span>\
+            <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span> <span class="n">X2</span><span class="p">,</span> <span class="n">X3</span><span class="p">,</span><span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+        <span class="c1"># init model</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="c1"># train_val set for k-fold, test set for testing</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader_graph</span><span class="p">(</span><span class="n">X_trainval</span><span class="o">=</span><span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="o">=</span><span class="n">X_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span> <span class="o">=</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span><span class="p">,</span> \
+                 <span class="n">X2_trainval</span><span class="o">=</span><span class="n">X2_trainval</span><span class="p">,</span> <span class="n">X2_test</span><span class="o">=</span><span class="n">X2_test</span><span class="p">,</span><span class="n">X3_trainval</span><span class="o">=</span><span class="n">X3_trainval</span><span class="p">,</span> <span class="n">X3_test</span><span class="o">=</span><span class="n">X3_test</span><span class="p">)</span>
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer_graph_combonet</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+<span class="c1"># --------------- transynergy --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'transynergy_liu'</span><span class="p">:</span>
+        <span class="n">X</span><span class="o">=</span><span class="p">[]</span>
+        <span class="n">X2</span><span class="o">=</span><span class="p">[]</span> <span class="c1">#additional features</span>
+        <span class="n">X_sm1</span><span class="p">,</span> <span class="n">X_sm2</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">fp1</span><span class="p">,</span> <span class="n">fp2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'drug_target_1'</span><span class="p">],</span> <span class="n">X_drug</span><span class="p">[</span><span class="s1">'drug_target_2'</span><span class="p">],</span> <span class="n">X_cell</span><span class="p">,</span>\
+            <span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles_grover_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles_grover_2'</span><span class="p">])):</span>
+            <span class="n">array_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">)</span>
+            <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">array_tuple</span><span class="p">)</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">array</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+
+            <span class="n">t2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">fp1</span><span class="p">,</span><span class="n">fp2</span><span class="p">)))</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+            <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+            <span class="n">X2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t2</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+
+            <span class="c1">##</span>
+            <span class="c1"># padded_sm1 = np.pad(sm1, pad_width=(0, 244-len(sm1)), mode='constant', constant_values=0)</span>
+            <span class="c1"># padded_sm2 = np.pad(sm2, pad_width=(0, 244-len(sm2)), mode='constant', constant_values=0)</span>
+            <span class="n">X_sm1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cell</span><span class="p">))</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+            <span class="n">X_sm2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cell</span><span class="p">))</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+
+        <span class="c1">#len(max(smiles_list, key = len)) is 244</span>
+
+        <span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="p">,</span> <span class="n">X2_trainval</span><span class="p">,</span> <span class="n">X2_test</span><span class="p">,</span>  \
+            <span class="n">X_sm1_trainval</span><span class="p">,</span> <span class="n">X_sm1_test</span><span class="p">,</span> <span class="n">X_sm2_trainval</span><span class="p">,</span> <span class="n">X_sm2_test</span><span class="p">,</span>\
+            <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span> <span class="n">X2</span><span class="p">,</span> <span class="n">X_sm1</span><span class="p">,</span> <span class="n">X_sm2</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+        <span class="c1"># init model — cell_input_dim matches the gene count from cell_filtered_by config</span>
+        <span class="n">cell_input_dim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_sm1</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">cell_input_dim</span><span class="o">=</span><span class="n">cell_input_dim</span><span class="p">)</span>
+        <span class="c1"># src = batch.src.transpose(0, 1)</span>
+        <span class="c1"># trg = batch.trg.transpose(0, 1)</span>
+        <span class="c1"># trg_input = trg[:, :-1]</span>
+        <span class="c1"># src_mask, trg_mask = None, None</span>
+        <span class="c1"># preds = model(src, trg_input, src_mask, trg_mask)</span>
+        <span class="c1"># ys = trg[:, 1:].contiguous().view(-1)</span>
+
+        <span class="c1"># train_val set for k-fold, test set for testing</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader_graph</span><span class="p">(</span><span class="n">X_trainval</span><span class="o">=</span><span class="n">X_trainval</span><span class="p">,</span> <span class="n">X_test</span><span class="o">=</span><span class="n">X_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span> <span class="o">=</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span><span class="p">,</span> \
+                 <span class="n">X2_trainval</span><span class="o">=</span><span class="n">X2_trainval</span><span class="p">,</span> <span class="n">X2_test</span><span class="o">=</span><span class="n">X2_test</span><span class="p">,</span>\
+                    <span class="n">X_sm1_trainval</span><span class="o">=</span><span class="n">X_sm1_trainval</span><span class="p">,</span> <span class="n">X_sm1_test</span><span class="o">=</span><span class="n">X_sm1_test</span><span class="p">,</span> <span class="n">X_sm2_trainval</span><span class="o">=</span><span class="n">X_sm2_trainval</span><span class="p">,</span> <span class="n">X_sm2_test</span><span class="o">=</span><span class="n">X_sm2_test</span><span class="p">)</span>
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer_graph_trans</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'fine_tune'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer_graph_trans</span><span class="p">(</span><span class="n">test_loader</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+<span class="c1"># --------------- matchmaker --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'matchmaker_brahim'</span><span class="p">:</span>
+        
+        <span class="n">text</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">drug_omics</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">get_drugfeature_concated</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="s2">"drug"</span>
+
+        <span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="p">,</span> \
+        <span class="n">X_fp_drug1_trainval</span><span class="p">,</span> <span class="n">X_fp_drug1_test</span><span class="p">,</span>\
+        <span class="n">X_fp_drug2_trainval</span><span class="p">,</span> <span class="n">X_fp_drug2_test</span><span class="p">,</span>\
+        <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span>\
+        <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">[</span><span class="n">text</span><span class="o">+</span><span class="s1">'_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="n">text</span><span class="o">+</span><span class="s1">'_2'</span><span class="p">],</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span>\
+                                <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+        <span class="c1">#morgan_fingerprint_1,morgan_fingerprint_2</span>
+        <span class="c1">##chemical_descriptor_1,chemical_descriptor_2</span>
+
+        <span class="n">cell_channels</span> <span class="o">=</span> <span class="n">X_cell_trainval</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">drug_channels</span> <span class="o">=</span> <span class="n">X_fp_drug1_trainval</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="c1"># init model</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span><span class="n">cell_channels</span><span class="p">,</span><span class="n">drug_channels</span><span class="p">)</span>
+    
+        <span class="c1"># should be compatible with fp_drug, fp_drug2, cell</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader</span><span class="p">(</span>\
+            <span class="n">X_fp_drug1_trainval</span><span class="o">=</span><span class="n">X_fp_drug1_trainval</span><span class="p">,</span> <span class="n">X_fp_drug1_test</span><span class="o">=</span><span class="n">X_fp_drug1_test</span><span class="p">,</span>\
+            <span class="n">X_fp_drug2_trainval</span><span class="o">=</span><span class="n">X_fp_drug2_trainval</span><span class="p">,</span> <span class="n">X_fp_drug2_test</span><span class="o">=</span><span class="n">X_fp_drug2_test</span><span class="p">,</span>\
+            <span class="n">X_cell_trainval</span><span class="o">=</span><span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="o">=</span><span class="n">X_cell_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="o">=</span><span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span>
+                <span class="p">)</span>
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+<span class="c1"># --------------- deepdds --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'deepdds_wang'</span><span class="p">:</span>
+        <span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="p">,</span> \
+        <span class="n">X_deepdds_sm_drug1_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug1_test</span><span class="p">,</span>\
+        <span class="n">X_deepdds_sm_drug2_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug2_test</span><span class="p">,</span>\
+        <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span> \
+        <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles2graph_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles2graph_2'</span><span class="p">],</span> <span class="n">Y</span><span class="p">,</span> <span class="n">dummy</span><span class="p">,</span>\
+                                <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+
+    
+        <span class="c1"># should be compatible with fp_drug, fp_drug2, cell</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span><span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader_graph</span><span class="p">(</span>\
+            <span class="n">X_deepdds_sm_drug1_trainval</span><span class="o">=</span><span class="n">X_deepdds_sm_drug1_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug1_test</span><span class="o">=</span><span class="n">X_deepdds_sm_drug1_test</span><span class="p">,</span>\
+            <span class="n">X_deepdds_sm_drug2_trainval</span><span class="o">=</span><span class="n">X_deepdds_sm_drug2_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug2_test</span><span class="o">=</span><span class="n">X_deepdds_sm_drug2_test</span><span class="p">,</span>\
+            <span class="n">X_cell_trainval</span><span class="o">=</span><span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="o">=</span><span class="n">X_cell_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="o">=</span><span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span>
+                <span class="p">)</span>
+        
+        <span class="c1"># init model</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer_graph</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+
+<span class="c1"># --------------- TGSynergy --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'TGSynergy'</span><span class="p">:</span>
+        <span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="p">,</span> \
+        <span class="n">X_deepdds_sm_drug1_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug1_test</span><span class="p">,</span>\
+        <span class="n">X_deepdds_sm_drug2_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug2_test</span><span class="p">,</span>\
+        <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span> \
+        <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_cell</span><span class="p">[</span><span class="s1">'GNN_cell'</span><span class="p">],</span> <span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles2graph_TGSynergy_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'smiles2graph_TGSynergy_2'</span><span class="p">],</span> <span class="n">Y</span><span class="p">,</span> \
+                                 <span class="n">dummy</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+
+    <span class="c1">#     # should be compatible with fp_drug, fp_drug2, cell</span>
+        <span class="n">train_val_dataset</span><span class="p">,</span><span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader_graph</span><span class="p">(</span>\
+            <span class="n">X_deepdds_sm_drug1_trainval</span><span class="o">=</span><span class="n">X_deepdds_sm_drug1_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug1_test</span><span class="o">=</span><span class="n">X_deepdds_sm_drug1_test</span><span class="p">,</span>\
+            <span class="n">X_deepdds_sm_drug2_trainval</span><span class="o">=</span><span class="n">X_deepdds_sm_drug2_trainval</span><span class="p">,</span> <span class="n">X_deepdds_sm_drug2_test</span><span class="o">=</span><span class="n">X_deepdds_sm_drug2_test</span><span class="p">,</span>\
+            <span class="n">X_cell_trainval</span><span class="o">=</span><span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="o">=</span><span class="n">X_cell_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="o">=</span><span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span>
+                <span class="p">)</span>
+        
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+        
+    <span class="c1"># init model</span>
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s1">'cell_line_data'</span><span class="p">,</span><span class="s1">'CCLE'</span><span class="p">,</span><span class="s1">'cluster_predefine_PPI_0.95.npy'</span><span class="p">)</span>
+        <span class="n">cluster_predefine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+        <span class="n">cluster_predefine</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">j</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">cluster_predefine</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span><span class="n">cluster_predefine</span><span class="p">)</span>
+
+    <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer_graph_TGSynergy</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+
+<span class="c1"># --------------- hetergnn --------------- #</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s1">'hetergnn'</span><span class="p">:</span>
+        <span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="p">,</span> \
+        <span class="n">X_hetero_graph_drug1_trainval</span><span class="p">,</span> <span class="n">X_hetero_graph_drug1_test</span><span class="p">,</span>\
+        <span class="n">X_hetero_graph_drug2_trainval</span><span class="p">,</span> <span class="n">X_hetero_graph_drug2_test</span><span class="p">,</span>\
+        <span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span> \
+        <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_cell</span><span class="p">,</span> <span class="n">X_drug</span><span class="p">[</span><span class="s1">'hetero_graph_1'</span><span class="p">],</span><span class="n">X_drug</span><span class="p">[</span><span class="s1">'hetero_graph_2'</span><span class="p">],</span> <span class="n">Y</span><span class="p">,</span> \
+                                 <span class="n">dummy</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="n">test_size</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">get_seed</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+
+        <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataloader</span><span class="p">(</span>\
+            <span class="n">X_hetero_graph_drug1_trainval</span><span class="o">=</span><span class="n">X_hetero_graph_drug1_trainval</span><span class="p">,</span> <span class="n">X_hetero_graph_drug1_test</span><span class="o">=</span><span class="n">X_hetero_graph_drug1_test</span><span class="p">,</span>\
+            <span class="n">X_hetero_graph_drug2_trainval</span><span class="o">=</span><span class="n">X_hetero_graph_drug2_trainval</span><span class="p">,</span> <span class="n">X_hetero_graph_drug2_test</span><span class="o">=</span><span class="n">X_hetero_graph_drug2_test</span><span class="p">,</span>\
+            <span class="n">X_cell_trainval</span><span class="o">=</span><span class="n">X_cell_trainval</span><span class="p">,</span> <span class="n">X_cell_test</span><span class="o">=</span><span class="n">X_cell_test</span><span class="p">,</span>\
+            <span class="n">Y_trainval</span><span class="o">=</span><span class="n">Y_trainval</span><span class="p">,</span> <span class="n">Y_test</span><span class="o">=</span><span class="n">Y_test</span><span class="p">,</span> <span class="n">dummy_trainval</span><span class="o">=</span><span class="n">dummy_trainval</span><span class="p">,</span> <span class="n">dummy_test</span><span class="o">=</span><span class="n">dummy_test</span>
+                <span class="p">)</span>
+
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span><span class="n">dummy_test</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+
+        <span class="c1"># init model</span>
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s1">'drug_data'</span><span class="p">,</span><span class="s1">'input_drug_data.npy'</span><span class="p">)</span>
+        <span class="n">drugFeature_dicts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+        
+
+        <span class="n">graph</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="s2">"hetero_graph"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">dpi_dict</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="s2">"hetero_graph"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">cpi_dict</span> <span class="o">=</span> <span class="n">drugFeature_dicts</span><span class="p">[</span><span class="s2">"hetero_graph"</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+
+        <span class="c1"># save_path = RESULTS_DIR</span>
+        <span class="c1"># selected_genes = list(np.loadtxt(os.path.join(save_path,'selected_genes.txt'), delimiter=',').astype(int))</span>
+
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span><span class="n">graph</span><span class="p">,</span><span class="n">dpi_dict</span><span class="p">,</span><span class="n">cpi_dict</span><span class="p">)</span>
+
+        <span class="c1"># load the best model</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'test'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">best_model_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">train_test_mode</span> <span class="o">==</span> <span class="s1">'train'</span><span class="p">:</span>
+            <span class="n">net_weights</span> <span class="o">=</span> <span class="n">k_fold_trainer</span><span class="p">(</span><span class="n">train_val_dataset</span><span class="p">,</span><span class="n">model</span><span class="p">,</span><span class="n">args</span><span class="p">)</span>
+
+
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">net_weights</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">train_val_dataset</span></div>
+
+
+
+<div class="viewcode-block" id="evaluate">
+<a class="viewcode-back" href="../../api.html#pairwise.pipeline.evaluate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">model_weights</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'LR'</span><span class="p">,</span><span class="s1">'XGBOOST'</span><span class="p">,</span><span class="s1">'RF'</span><span class="p">,</span><span class="s1">'ERT'</span><span class="p">]:</span>
+    
+        <span class="n">model</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+        <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span> <span class="o">=</span> <span class="n">test_loader</span><span class="p">[</span><span class="s1">'actuals'</span><span class="p">],</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">test_loader</span><span class="p">[</span><span class="s1">'X_test'</span><span class="p">])[:,</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'deepdds_wang'</span><span class="p">]:</span>
+
+        <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">shap_df</span><span class="p">,</span> <span class="n">features_df</span><span class="p">,</span> <span class="n">expected_value</span> <span class="o">=</span> <span class="n">evaluator_graph</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">model_weights</span><span class="p">,</span><span class="n">test_loader</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+        <span class="c1">#actuals, predictions = evaluator_graph(model, model_weights,test_loader)</span>
+
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'TGSynergy'</span><span class="p">]:</span>
+        
+        <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">shap_df</span><span class="p">,</span> <span class="n">features_df</span><span class="p">,</span> <span class="n">expected_value</span> <span class="o">=</span> <span class="n">evaluator_graph_TGSynergy</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">model_weights</span><span class="p">,</span><span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+    
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'transynergy_liu'</span><span class="p">]:</span>
+        
+        <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">shap_df</span><span class="p">,</span> <span class="n">features_df</span><span class="p">,</span> <span class="n">expected_value</span> <span class="o">=</span> <span class="n">evaluator_graph_trans</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">model_weights</span><span class="p">,</span><span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+    
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'combonet'</span><span class="p">,</span> <span class="s1">'pairwise'</span><span class="p">]:</span>
+
+        <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">shap_df</span><span class="p">,</span> <span class="n">features_df</span><span class="p">,</span> <span class="n">expected_value</span> <span class="o">=</span> <span class="n">evaluator_graph_combonet</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">model_weights</span><span class="p">,</span><span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">actuals</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">shap_df</span><span class="p">,</span> <span class="n">features_df</span><span class="p">,</span> <span class="n">expected_value</span>  <span class="o">=</span> <span class="n">evaluator</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">model_weights</span><span class="p">,</span><span class="n">train_val_dataset</span><span class="p">,</span> <span class="n">test_loader</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+
+    <span class="c1"># save actuals/predictions (split-suffixed so different splits don't overwrite)</span>
+    <span class="n">test_idx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">_test_idx_path</span><span class="p">(</span><span class="n">args</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+    <span class="n">predict_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">test_idx</span><span class="p">,</span><span class="n">actuals</span><span class="p">,</span><span class="n">predictions</span><span class="p">]),</span>\
+                <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'index'</span><span class="p">,</span><span class="s1">'actuals'</span><span class="p">,</span><span class="s1">'predicts_</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">])</span>
+    <span class="n">split</span> <span class="o">=</span> <span class="n">_split_tag</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'_</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">split</span> <span class="k">else</span> <span class="s1">''</span>
+    <span class="n">save_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="s1">'predicts_</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s%s</span><span class="s1">.txt'</span> <span class="o">%</span> <span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">synergy_df</span><span class="p">,</span> <span class="n">suffix</span><span class="p">))</span>
+    <span class="n">predict_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">","</span><span class="p">)</span>
+
+    <span class="c1"># save the shap_df and features_df</span>
+    <span class="n">save_path_shap</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="s1">'shap_df_</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s</span><span class="s1">.txt'</span> <span class="o">%</span> <span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">expected_value</span><span class="p">),</span> <span class="n">args</span><span class="o">.</span><span class="n">synergy_df</span><span class="p">))</span>
+    <span class="n">save_path_feat</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RESULTS_DIR</span><span class="p">,</span> <span class="s1">'feat_df_</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s</span><span class="s1">.txt'</span> <span class="o">%</span> <span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">expected_value</span><span class="p">),</span> <span class="n">args</span><span class="o">.</span><span class="n">synergy_df</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">shap_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">save_path_shap</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">","</span><span class="p">)</span>
+        <span class="n">features_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">save_path_feat</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">","</span><span class="p">)</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Not calculate Shapley value here!'</span><span class="p">)</span>
+        <span class="k">pass</span>
+
+    <span class="n">auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_score</span><span class="o">=</span><span class="n">predictions</span><span class="p">)</span>
+    <span class="n">ap</span> <span class="o">=</span> <span class="n">average_precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_score</span><span class="o">=</span><span class="n">predictions</span><span class="p">)</span>
+
+    <span class="c1">#Cohens kapa or Matthews correlation coefficien </span>
+    <span class="c1">#cohen = cohen_kappa_score(y1=actuals, y2=np.round(predictions),sample_weight=actuals)</span>
+    <span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">predictions</span><span class="p">))</span>
+    <span class="n">precision</span> <span class="o">=</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">predictions</span><span class="p">))</span>
+    <span class="n">recall</span> <span class="o">=</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">predictions</span><span class="p">))</span>
+    <span class="n">f1</span> <span class="o">=</span> <span class="n">fbeta_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">actuals</span><span class="p">,</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">predictions</span><span class="p">),</span> <span class="n">average</span><span class="o">=</span><span class="s1">'binary'</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+ 
+    <span class="n">val_results</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'AUC'</span><span class="p">:</span><span class="n">auc</span><span class="p">,</span> <span class="s1">'AUPR'</span><span class="p">:</span><span class="n">ap</span><span class="p">,</span><span class="s1">'accuracy'</span><span class="p">:</span><span class="n">accuracy</span><span class="p">,</span><span class="s1">'precision'</span><span class="p">:</span><span class="n">precision</span><span class="p">,</span><span class="s1">'recall'</span><span class="p">:</span><span class="n">recall</span><span class="p">,</span><span class="s1">'f1'</span><span class="p">:</span><span class="n">f1</span><span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">val_results</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Chengqi Xu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
