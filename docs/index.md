@@ -1,8 +1,8 @@
 # Welcome to PAIRWISE's documentation!
 
-```{figure} _static/pairwise_logo.svg
+```{figure} _static/pairwise_logo.png
 :align: right
-:width: 130px
+:width: 150px
 ```
 
 **PAIRWISE** is a deep learning framework for predicting effective personalized drug combinations in cancer. It fuses three biological modalities—molecular graphs of the two compounds (**GROVER** embeddings), their drug–target interaction (DTI) profiles propagated over a **STRING** protein–protein interaction network via Random Walk with Restart (RWR), and the tumour sample transcriptome encoded by a TCGA-pretrained autoencoder—through a multi-head attention architecture into a single synergy probability.
