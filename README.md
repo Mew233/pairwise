@@ -1,3 +1,5 @@
+<img src="docs/_static/pairwise_logo.png" align="right" width="150" alt="PAIRWISE logo" />
+
 # PAIRWISE: Deep Learning-based Prediction of Effective Personalized Drug Combinations in Cancer
 
 PAIRWISE predicts whether a drug pair acts synergistically in a *specific* tumour
