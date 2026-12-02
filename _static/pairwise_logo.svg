@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="140" height="140">
+  <rect width="180" height="180" rx="22" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <defs>
+    <linearGradient id="pw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <!-- Drug A + Drug B -> Synergy Hub + Cell -->
+  <line x1="48" y1="54" x2="90" y2="86" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <line x1="132" y1="54" x2="90" y2="86" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="86" x2="90" y2="124" stroke="url(#pw)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48" cy="54" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="48" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">D1</text>
+  <circle cx="132" cy="54" r="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="132" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">D2</text>
+  <circle cx="90" cy="86" r="10" fill="url(#pw)"/>
+  <circle cx="90" cy="124" r="12" fill="#f0fdf4" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="90" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e">C</text>
+  <text x="90" y="160" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0f172a" letter-spacing="1.5">PAIRWISE</text>
+</svg>
